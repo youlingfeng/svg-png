@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="靶心图标">
+  <circle cx="29" cy="35" r="23" fill="#eaf4ff" stroke="#1e66d0" stroke-width="5"/>
+  <circle cx="29" cy="35" r="13.5" fill="#ffffff" stroke="#3d8ff0" stroke-width="5"/>
+  <circle cx="29" cy="35" r="4.5" fill="#1e66d0"/>
+  <path d="M31 33 L56 10" stroke="#1e66d0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M44 10 h12 v12" fill="none" stroke="#ffb01f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

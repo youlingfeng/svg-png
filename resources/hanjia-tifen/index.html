@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寒假提分导航图</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* =========================================================
+   寒假提分导航图 · 单文件可维护版
+   改文案：直接改下方 HTML 文字，或改 <script> 顶部的 PLAN 数组
+   改配色：只改 :root 里的变量
+   ========================================================= */
+:root{
+  --blue-900:#0c2f7a;
+  --blue-800:#14439e;
+  --blue-700:#1a5fd0;
+  --blue-600:#2785f0;
+  --blue-500:#3d9bf7;
+  --blue-200:#bfe2ff;
+  --blue-100:#e6f3ff;
+  --yellow-1:#fff27a;
+  --yellow-2:#ffd23c;
+  --yellow-3:#ffa51f;
+  --ink:#16346b;
+  --poster-w:750px;
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--font);
+  background:radial-gradient(circle at 50% 0%,#1b3a66 0%,#0d1a2e 60%,#080f1c 100%);
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:28px 12px 40px;
+}
+
+/* ===== 海报主体 ===== */
+.poster{
+  position:relative;
+  width:var(--poster-w);
+  border-radius:30px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#4dabf2 0%,#7dc8fa 16%,#bfe6ff 38%,#e8f6ff 56%,#f6fbff 100%);
+  box-shadow:0 0 0 3px rgba(255,255,255,.65),0 24px 60px rgba(0,20,60,.55);
+  padding-bottom:22px;
+  isolation:isolate;
+}
+
+/* 背景装饰：雪山、雪花、光晕 */
+.bg-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bg-deco svg{position:absolute;display:block}
+.bg-mount{left:0;top:0;width:100%;height:300px}
+.bg-snow{left:0;top:0;width:100%;height:420px}
+.bg-glow{left:-10%;top:-15%;width:75%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 65%)}
+.bg-glow2{right:-14%;top:22%;width:60%;height:40%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 65%)}
+
+/* ===== 头部：标签 + 主标题 + 吉祥物 ===== */
+.hero{position:relative;z-index:2;padding:22px 24px 0;min-height:200px}
+.tag{
+  display:inline-block;
+  font-size:16px;font-weight:900;color:var(--blue-800);
+  background:linear-gradient(180deg,#ffffff,#e3f2ff);
+  border:2px solid #ffffff;
+  border-radius:999px;
+  padding:5px 18px 5px 16px;
+  box-shadow:0 3px 0 rgba(20,67,158,.25),0 6px 14px rgba(20,80,170,.18);
+  transform:rotate(-2.5deg);
+  letter-spacing:.5px;
+}
+.tag i{font-style:normal;color:#ff9d1c;margin:0 6px;font-weight:900}
+.title-svg{display:block;width:500px;max-width:100%;margin:2px 0 0 -6px;filter:drop-shadow(0 5px 0 rgba(10,50,130,.28))}
+
+.mascot{
+  position:absolute;right:16px;top:2px;width:198px;height:208px;
+  filter:drop-shadow(0 8px 10px rgba(15,70,150,.28));
+}
+.mascot svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* ===== 蓝色标语条 ===== */
+.streak{
+  position:relative;z-index:2;
+  width:92%;margin:6px auto 22px;
+  text-align:center;padding:7px 0 8px;
+  background:linear-gradient(90deg,#0f4fc4 0%,#2a8cf1 22%,#66c3ff 50%,#2a8cf1 78%,#0f4fc4 100%);
+  transform:skewX(-14deg);
+  border-top:2px solid rgba(255,255,255,.65);
+  border-bottom:2px solid rgba(10,50,140,.45);
+  box-shadow:0 5px 0 rgba(11,60,150,.28),0 0 26px rgba(140,215,255,.85);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+}
+.streak span{
+  display:inline-block;transform:skewX(14deg);
+  color:#fff;font-size:22px;font-weight:900;letter-spacing:3px;
+  text-shadow:0 2px 0 rgba(8,46,130,.6);
+}
+
+/* ===== 两期卡片 ===== */
+.stages{position:relative;z-index:2;display:flex;gap:16px;padding:0 26px;margin-bottom:26px}
+.stage-card{
+  flex:1;position:relative;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#ffffff 0%,#f2f9ff 100%);
+  border:2px solid #d3ebff;
+  border-radius:22px;
+  padding:26px 12px 14px 14px;
+  box-shadow:0 6px 0 rgba(25,95,185,.16),0 12px 22px rgba(30,110,200,.16);
+}
+.stage-tab{
+  position:absolute;top:-15px;left:16px;
+  font-size:15px;font-weight:900;color:#4a3200;letter-spacing:.5px;
+  padding:4px 14px;
+  background:linear-gradient(180deg,var(--yellow-1),var(--yellow-2));
+  border-radius:12px 12px 12px 4px;
+  box-shadow:0 3px 0 #e2a20c,0 4px 8px rgba(180,120,0,.25);
+}
+.stage-ic{width:62px;height:62px;flex:0 0 62px}
+.stage-info{min-width:0}
+.stage-name{
+  font-size:25px;font-weight:900;color:var(--blue-900);
+  letter-spacing:.5px;line-height:1.15;white-space:nowrap;
+}
+.stage-name small{font-size:16px;font-weight:900;margin-left:2px}
+.stage-sub{
+  display:inline-block;margin-top:7px;
+  font-size:13.5px;font-weight:700;color:#2c6fd0;letter-spacing:.5px;
+  background:#dcefff;border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+
+/* ===== 7天学习安排 标题带 ===== */
+.plan-head{
+  position:relative;z-index:2;
+  display:inline-block;margin-left:26px;
+  background:linear-gradient(90deg,#134fc6 0%,#2378ea 60%,#3a97f5 100%);
+  padding:7px 44px 7px 18px;
+  clip-path:polygon(0 0,100% 0,90% 100%,0 100%);
+  border-radius:12px 0 0 0;
+}
+.plan-head span{
+  color:#fff;font-size:21px;font-weight:900;letter-spacing:1px;
+  text-shadow:0 2px 0 rgba(8,46,130,.55);
+}
+.plan-head em{font-style:normal;font-size:15px;font-weight:700;opacity:.95;margin-left:4px}
+
+/* ===== 计划表 ===== */
+.plan-wrap{position:relative;z-index:2;margin:0 26px 16px}
+.plan-card{
+  background:#fff;border-radius:20px;
+  border:3px solid #8ac4f6;
+  box-shadow:0 6px 0 rgba(25,95,185,.14),0 14px 26px rgba(30,110,200,.16);
+  padding:10px 14px 14px;
+}
+table.plan{width:100%;border-collapse:collapse;table-layout:fixed}
+table.plan th{
+  font-size:15px;font-weight:900;color:#123f92;letter-spacing:1px;
+  padding:9px 4px 10px;
+  background:linear-gradient(180deg,#e8f4ff,#d8ecff);
+  border-bottom:2px solid #b9ddff;
+}
+table.plan th:first-child{border-radius:10px 0 0 10px}
+table.plan th:last-child{border-radius:0 10px 10px 0}
+table.plan td{
+  font-size:14px;font-weight:500;color:var(--ink);text-align:center;
+  padding:8px 4px;line-height:1.42;
+  border-bottom:1px solid #e4effb;
+}
+table.plan tr:last-child td{border-bottom:none}
+table.plan td.day{width:15%}
+.day-pill{
+  display:inline-block;min-width:64px;
+  font-size:14px;font-weight:900;color:#5a4200;
+  background:linear-gradient(180deg,var(--yellow-1),var(--yellow-2));
+  border-radius:999px;padding:3px 10px;
+  box-shadow:0 2px 0 #e4a916;
+}
+
+/* ===== 期末目标条 ===== */
+.goal{
+  position:relative;z-index:2;
+  margin:0 26px;
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(180deg,#ffffff,#edf7ff);
+  border:2px solid #d3ebff;
+  border-radius:20px;
+  padding:13px 14px 13px 12px;
+  box-shadow:0 6px 0 rgba(25,95,185,.16),0 12px 22px rgba(30,110,200,.16);
+  overflow:hidden;
+}
+.goal-flag{
+  flex:0 0 auto;position:relative;
+  background:linear-gradient(180deg,#3a90f2 0%,#1456ca 100%);
+  border-radius:14px;
+  padding:10px 20px 11px 14px;
+  transform:skewX(-7deg);
+  box-shadow:0 4px 0 rgba(10,50,140,.35),inset 0 2px 0 rgba(255,255,255,.35);
+  margin-left:4px;
+}
+.goal-flag .flag-in{display:flex;align-items:center;gap:8px;transform:skewX(7deg)}
+.goal-flag svg{width:36px;height:36px;flex:0 0 36px}
+.goal-flag b{
+  font-size:27px;font-weight:900;letter-spacing:2px;white-space:nowrap;
+  background:linear-gradient(180deg,#fff6a8 10%,#ffd23c 55%,#ffa51f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(8,42,120,.75));
+  position:relative;
+}
+.goal-flag b::after{
+  content:"";position:absolute;left:2px;right:2px;bottom:-4px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,#ffe066,#ffb01f);
+}
+.goal-list{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.goal-row{display:flex;align-items:center;gap:18px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:800;color:#143a7c;white-space:nowrap}
+.chk svg{width:20px;height:20px;flex:0 0 20px}
+.hl{
+  font-style:normal;font-weight:900;color:#c2570a;
+  background:linear-gradient(180deg,#fff08a,#ffd84a);
+  padding:0 7px;border-radius:6px;line-height:1.45;
+  box-shadow:0 1px 0 #e7ae12;
+}
+.goal-bars{flex:0 0 92px;width:92px;height:56px;margin-left:auto}
+
+/* ===== 手机窄屏等比缩放 ===== */
+@media (max-width:790px){
+  body{padding:12px 0 24px}
+  .poster{zoom:calc((100vw - 16px) / 750)}
+  @supports not (zoom:1){ .poster{transform:scale(calc((100vw - 16px) / 750));transform-origin:top center} }
+}
+
+/* ===== 浏览器内实时导出 PNG + 文字编辑（浮层按钮 + 状态提示） ===== */
+.export-dock{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:var(--font)}
+.export-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.export-btn{border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;color:#3d2a00;background:linear-gradient(180deg,#ffe97a,#ffc933);border-radius:999px;padding:10px 20px;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:.15s}
+.export-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.export-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.export-btn.edit{color:#e8f0ff;background:linear-gradient(180deg,#3d9bf7,#1f6ed4);box-shadow:0 8px 22px rgba(10,40,100,.4)}
+.export-btn.edit.active{color:#0b1220;background:linear-gradient(180deg,#7fe3b4,#2fc286);box-shadow:0 8px 22px rgba(10,90,50,.45)}
+.export-btn.mini{display:none;font-size:12.5px;padding:8px 14px;color:#d6e6ff;background:#16243e;border:1px solid #2a3f66;box-shadow:none}
+html.editing .export-btn.mini{display:inline-block}
+.export-note{display:none;font-size:12.5px;color:#e8f0ff;background:rgba(11,18,32,.92);border:1px solid #22314f;border-radius:10px;padding:7px 12px;max-width:280px;line-height:1.65}
+.export-note.show{display:block}
+.export-note a{color:#ffd23c;font-weight:800}
+html.export-mode .export-dock{display:none}
+
+/* ===== 文字编辑态：可编辑区域描边提示 ===== */
+html.editing [contenteditable="true"]{outline:1.5px dashed rgba(25,110,240,.65);outline-offset:3px;border-radius:4px;cursor:text;transition:background .15s}
+html.editing [contenteditable="true"]:hover{background:rgba(61,155,247,.12)}
+html.editing [contenteditable="true"]:focus{outline:2px solid #2f86ef;background:rgba(255,255,255,.42)}
+html.editing .goal-flag b[contenteditable="true"]{outline-color:rgba(255,255,255,.8)}
+html.editing .goal-flag b[contenteditable="true"]:focus{outline-color:#fff;background:rgba(255,255,255,.18)}
+html.editing text[data-edit-title]{cursor:pointer}
+
+/* ===== PNG 截图模式（地址后加 ?render=1 时生效）：只保留海报本体，无外边距与深色底 ===== */
+html.export-mode,html.export-mode body{background:transparent}
+html.export-mode body{padding:0;display:block}
+html.export-mode .poster{zoom:1!important;transform:none!important;border-radius:0;box-shadow:none;margin:0}
+</style>
+</head>
+<body>
+
+<main class="poster">
+
+  <!-- ===== 背景装饰（雪山 / 雪花 / 光晕） ===== -->
+  <div class="bg-deco" aria-hidden="true">
+    <div class="bg-glow"></div>
+    <div class="bg-glow2"></div>
+    <svg class="bg-mount" viewBox="0 0 750 300" preserveAspectRatio="none">
+      <path d="M0 300 L0 150 L60 96 L120 160 L190 92 L270 190 L340 120 L410 205 L455 170 L500 215 L500 300 Z" fill="#ffffff" opacity=".38"/>
+      <path d="M250 300 L320 180 L380 245 L450 150 L520 220 L590 120 L660 200 L720 150 L750 185 L750 300 Z" fill="#ffffff" opacity=".3"/>
+      <path d="M60 96 L92 128 L74 132 L60 118 L44 134 L30 122 Z" fill="#ffffff" opacity=".7"/>
+      <path d="M590 120 L622 160 L604 158 L590 142 L574 160 L560 152 Z" fill="#ffffff" opacity=".7"/>
+    </svg>
+    <svg class="bg-snow" viewBox="0 0 750 420">
+      <g fill="#ffffff">
+        <circle cx="60" cy="150" r="4" opacity=".8"/><circle cx="180" cy="40" r="3" opacity=".7"/>
+        <circle cx="520" cy="60" r="5" opacity=".65"/><circle cx="640" cy="210" r="4" opacity=".8"/>
+        <circle cx="700" cy="300" r="3" opacity=".7"/><circle cx="40" cy="260" r="3" opacity=".55"/>
+        <circle cx="360" cy="28" r="2.5" opacity=".7"/><circle cx="600" cy="360" r="3" opacity=".5"/>
+        <circle cx="95" cy="330" r="2.5" opacity=".5"/>
+      </g>
+      <g fill="#fff27a">
+        <path d="M236 18 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" opacity=".9"/>
+        <path d="M690 130 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" opacity=".9"/>
+        <path d="M30 90 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" opacity=".85"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== 头部：标签 + 主标题 + 吉祥物 ===== -->
+  <header class="hero">
+    <div class="tag">英语 <i>|</i> 寒假提分计划</div>
+
+    <svg class="title-svg" viewBox="0 0 720 172" role="img" aria-label="寒假提分导航图">
+      <defs>
+        <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f2ff"/>
+        </linearGradient>
+        <linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff68a"/><stop offset=".5" stop-color="#ffd23c"/><stop offset="1" stop-color="#ff9a17"/>
+        </linearGradient>
+      </defs>
+      <g transform="skewX(-8)" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="900">
+        <text x="34" y="110" font-size="88" letter-spacing="2" data-edit-title="1"
+              fill="url(#gWhite)" stroke="#123f98" stroke-width="15" stroke-linejoin="round" paint-order="stroke">寒假提分</text>
+        <text x="392" y="116" font-size="100" letter-spacing="2" data-edit-title="1"
+              fill="url(#gYellow)" stroke="#123f98" stroke-width="15" stroke-linejoin="round" paint-order="stroke">导航图</text>
+      </g>
+      <!-- 标题下方的黄色弧形箭头 -->
+      <path d="M398 142 Q 530 168 694 128" fill="none" stroke="#123f98" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+      <path d="M398 142 Q 530 168 694 128" fill="none" stroke="url(#gYellow)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M676 110 L716 126 L688 156 Z" fill="#ffd23c" stroke="#123f98" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- 卡通羊吉祥物（内联 SVG，可直接改色/替换） -->
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 230 240">
+        <defs>
+          <linearGradient id="gLens" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d6efff"/><stop offset=".55" stop-color="#8ccfff"/><stop offset="1" stop-color="#3f93ea"/>
+          </linearGradient>
+          <linearGradient id="gBook" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f9bf7"/><stop offset="1" stop-color="#1c62c8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 举起的手臂 -->
+        <path d="M160 172 Q 186 132 200 102" fill="none" stroke="#2268cc" stroke-width="28" stroke-linecap="round"/>
+        <path d="M160 172 Q 186 132 200 102" fill="none" stroke="#2f80e2" stroke-width="22" stroke-linecap="round"/>
+        <!-- 袖口 -->
+        <path d="M188 116 L214 122" stroke="#ffd23c" stroke-width="11" stroke-linecap="round"/>
+        <!-- 拳头 -->
+        <circle cx="205" cy="90" r="17" fill="#ffe2c6" stroke="#eebf96" stroke-width="2.5"/>
+        <path d="M196 84 q 5 -6 10 -2 M203 80 q 6 -4 10 1 M210 86 q 5 -2 8 3" fill="none" stroke="#e0a878" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- 身体 -->
+        <rect x="72" y="150" width="94" height="86" rx="34" fill="#2f80e2"/>
+        <path d="M128 152 h6 a32 32 0 0 1 32 32 v20 a32 32 0 0 1 -32 32 h-6 z" fill="#1d63c8" opacity=".6"/>
+        <line x1="119" y1="176" x2="119" y2="232" stroke="#1a56b2" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- 拿书的左手臂 -->
+        <path d="M88 178 Q 76 194 82 210" fill="none" stroke="#2268cc" stroke-width="26" stroke-linecap="round"/>
+        <path d="M88 178 Q 76 194 82 210" fill="none" stroke="#2f80e2" stroke-width="20" stroke-linecap="round"/>
+
+        <!-- 书本 -->
+        <g transform="rotate(-7 96 192)">
+          <rect x="70" y="160" width="58" height="68" rx="8" fill="#eaf3ff" stroke="#16499e" stroke-width="3"/>
+          <rect x="66" y="158" width="58" height="68" rx="8" fill="url(#gBook)" stroke="#16499e" stroke-width="3"/>
+          <path d="M66 170 v52" stroke="#16499e" stroke-width="3"/>
+          <rect x="76" y="158" width="8" height="68" fill="#144a9c" opacity=".7"/>
+          <text x="104" y="196" text-anchor="middle" font-family="'Noto Sans SC',Arial,sans-serif"
+                font-size="13" font-weight="800" fill="#ffffff" transform="rotate(-6 104 192)">English</text>
+          <path d="M82 176 h34 M82 208 h26" stroke="#bfe2ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        </g>
+
+        <!-- 围巾 -->
+        <path d="M80 150 Q 108 176 152 150 Q 158 164 144 172 Q 116 190 88 172 Q 76 164 80 150 Z"
+              fill="#ffc93c" stroke="#e29a16" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M86 170 q -12 20 -6 36 q 14 -2 22 -26 z" fill="#ffc93c" stroke="#e29a16" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M82 203 l-2 8 M89 206 l-1 8 M96 204 l0 8" stroke="#e29a16" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- 羊角 -->
+        <path d="M64 78 q -30 -4 -30 -26 q 0 -20 18 -20 q 14 0 16 13" fill="none" stroke="#c98f45" stroke-width="15" stroke-linecap="round"/>
+        <path d="M64 78 q -30 -4 -30 -26 q 0 -20 18 -20 q 14 0 16 13" fill="none" stroke="#ecc78e" stroke-width="8" stroke-linecap="round"/>
+        <path d="M170 78 q 30 -4 30 -26 q 0 -20 -18 -20 q -14 0 -16 13" fill="none" stroke="#c98f45" stroke-width="15" stroke-linecap="round"/>
+        <path d="M170 78 q 30 -4 30 -26 q 0 -20 -18 -20 q -14 0 -16 13" fill="none" stroke="#ecc78e" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- 羊毛（先画描边层，再盖填充层形成统一外轮廓） -->
+        <g fill="#e9dcc6" stroke="#e9dcc6" stroke-width="5">
+          <circle cx="117" cy="92" r="54"/><circle cx="74" cy="84" r="25"/><circle cx="160" cy="84" r="25"/>
+          <circle cx="82" cy="120" r="23"/><circle cx="152" cy="120" r="23"/><circle cx="117" cy="46" r="24"/>
+          <circle cx="58" cy="108" r="16"/><circle cx="176" cy="108" r="16"/><circle cx="117" cy="140" r="26"/>
+        </g>
+        <g fill="#fffdf6">
+          <circle cx="117" cy="92" r="54"/><circle cx="74" cy="84" r="25"/><circle cx="160" cy="84" r="25"/>
+          <circle cx="82" cy="120" r="23"/><circle cx="152" cy="120" r="23"/><circle cx="117" cy="46" r="24"/>
+          <circle cx="58" cy="108" r="16"/><circle cx="176" cy="108" r="16"/><circle cx="117" cy="140" r="26"/>
+        </g>
+
+        <!-- 脸 -->
+        <ellipse cx="117" cy="100" rx="40" ry="33" fill="#ffe4c9" stroke="#f0c39a" stroke-width="2.5"/>
+        <circle cx="88" cy="114" r="8" fill="#ffb3a6" opacity=".75"/>
+        <circle cx="146" cy="114" r="8" fill="#ffb3a6" opacity=".75"/>
+        <!-- 眉毛 -->
+        <path d="M90 82 q 10 -7 20 -2 M124 80 q 10 -5 20 2" fill="none" stroke="#a06a3c" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 眼睛 -->
+        <ellipse cx="100" cy="98" rx="8.5" ry="10.5" fill="#3a2416"/>
+        <ellipse cx="134" cy="98" rx="8.5" ry="10.5" fill="#3a2416"/>
+        <circle cx="103" cy="94" r="3.2" fill="#ffffff"/><circle cx="137" cy="94" r="3.2" fill="#ffffff"/>
+        <circle cx="97" cy="102" r="1.6" fill="#ffffff"/><circle cx="131" cy="102" r="1.6" fill="#ffffff"/>
+        <!-- 嘴巴 -->
+        <path d="M106 113 q 11 15 22 0 q -11 4 -22 0 z" fill="#b8463c" stroke="#8f332c" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M112 119 q 5 6 10 0 z" fill="#ff8f84"/>
+
+        <!-- 护目镜 -->
+        <path d="M64 56 Q 117 30 170 56" fill="none" stroke="#1a56b2" stroke-width="9" stroke-linecap="round"/>
+        <rect x="66" y="28" width="44" height="34" rx="12" fill="url(#gLens)" stroke="#1a56b2" stroke-width="6"/>
+        <rect x="124" y="28" width="44" height="34" rx="12" fill="url(#gLens)" stroke="#1a56b2" stroke-width="6"/>
+        <rect x="108" y="38" width="18" height="9" rx="4" fill="#1a56b2"/>
+        <path d="M74 36 l14 -2 M132 36 l14 -2" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ===== 标语条 ===== -->
+  <div class="streak"><span>精准补弱 · 双期进阶 · 7天见提升</span></div>
+
+  <!-- ===== 两期课程卡片 ===== -->
+  <section class="stages">
+    <!-- 第一期 -->
+    <article class="stage-card">
+      <div class="stage-tab">第一期 · 年前</div>
+      <svg class="stage-ic" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="29" cy="35" r="23" fill="#eaf4ff" stroke="#1e66d0" stroke-width="5"/>
+        <circle cx="29" cy="35" r="13.5" fill="#ffffff" stroke="#3d8ff0" stroke-width="5"/>
+        <circle cx="29" cy="35" r="4.5" fill="#1e66d0"/>
+        <path d="M31 33 L56 10" stroke="#1e66d0" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 10 h12 v12" fill="none" stroke="#ffb01f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="stage-info">
+        <div class="stage-name">知识扫盲营<small>（7天）</small></div>
+        <div class="stage-sub">查漏补缺 · 夯实基础</div>
+      </div>
+    </article>
+
+    <!-- 第二期 -->
+    <article class="stage-card">
+      <div class="stage-tab">第二期 · 年后</div>
+      <svg class="stage-ic" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="7" y="41" width="11" height="16" rx="3.5" fill="#1e66d0"/>
+        <rect x="22" y="33" width="11" height="24" rx="3.5" fill="#2f86ef"/>
+        <rect x="37" y="24" width="11" height="33" rx="3.5" fill="#57b0fb"/>
+        <path d="M9 34 Q 30 28 53 10" fill="none" stroke="#ffb01f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M41 9 h13 v13" fill="none" stroke="#ffb01f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="stage-info">
+        <div class="stage-name">冲刺拔高营<small>（7天）</small></div>
+        <div class="stage-sub">专项突破 · 综合提分</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== 7天学习安排 ===== -->
+  <div class="plan-head"><span>7天学习安排<em>（示例）</em></span></div>
+  <div class="plan-wrap">
+    <div class="plan-card">
+      <table class="plan">
+        <thead>
+          <tr>
+            <th style="width:15%">学习日</th>
+            <th style="width:26%">学习内容</th>
+            <th style="width:29%">训练重点</th>
+            <th style="width:30%">当天目标</th>
+          </tr>
+        </thead>
+        <tbody id="plan-body"><!-- 行数据由下方 PLAN 数组自动生成 --></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 期末目标 ===== -->
+  <section class="goal">
+    <div class="goal-flag">
+      <div class="flag-in">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M9 34 V8" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M11 9 Q 22 5 32 11 Q 24 15 29 24 Q 19 20 11 23 Z" fill="#ffd23c" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <b>期末目标</b>
+      </div>
+    </div>
+
+    <div class="goal-list">
+      <div class="goal-row">
+        <span class="chk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f86ef"/><path d="M6.8 12.4 l3.3 3.3 L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="chk-t">掌握核心考点</span></span>
+        <span class="chk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f86ef"/><path d="M6.8 12.4 l3.3 3.3 L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="chk-t">补齐薄弱环节</span></span>
+      </div>
+      <div class="goal-row">
+        <span class="chk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f86ef"/><path d="M6.8 12.4 l3.3 3.3 L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="chk-t">期末提分 <b class="hl">10-20分</b></span></span>
+      </div>
+    </div>
+
+    <svg class="goal-bars" viewBox="0 0 110 60" aria-hidden="true">
+      <rect x="6" y="40" width="15" height="18" rx="4" fill="#bfe2ff"/>
+      <rect x="27" y="32" width="15" height="26" rx="4" fill="#7cc0fb"/>
+      <rect x="48" y="24" width="15" height="34" rx="4" fill="#3d9bf7"/>
+      <rect x="69" y="15" width="15" height="43" rx="4" fill="#1e66d0"/>
+      <path d="M8 34 Q 45 30 88 6" fill="none" stroke="#ffb01f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M76 5 h14 v14" fill="none" stroke="#ffb01f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================
+   7天学习安排数据 —— 后期维护主要改这里
+   每行格式：[学习日, 学习内容, 训练重点, 当天目标]
+   ========================================================= */
+const PLAN = [
+  ['第1天', '音标与自然拼读', '元音·辅音发音规律', '见词能读、听音能写'],
+  ['第2天', '核心词汇复习',   '高频词分类记忆',     '掌握80个高频词'],
+  ['第3天', '基础语法梳理',   '时态·介词专项',     '常见时态不出错'],
+  ['第4天', '阅读理解训练',   '细节题·主旨题',     '阅读正确率提升'],
+  ['第5天', '完形填空突破',   '语境·固定搭配',     '掌握解题三步法'],
+  ['第6天', '写作句型积累',   '开头·结尾·过渡句',   '写出高分范文'],
+  ['第7天', '综合模拟测评',   '全真模拟·错题复盘',   '查漏补缺、巩固提升']
+];
+
+(function renderPlan(){
+  const tbody = document.getElementById('plan-body');
+  tbody.innerHTML = PLAN.map(row => (
+    '<tr>' +
+      '<td class="day"><span class="day-pill">' + row[0] + '</span></td>' +
+      '<td>' + row[1] + '</td>' +
+      '<td>' + row[2] + '</td>' +
+      '<td>' + row[3] + '</td>' +
+    '</tr>'
+  )).join('');
+})();
+
+/* =========================================================
+   导出 PNG
+   1) ?render=1：仅做布局处理（去掉外边距、输出高度到 <html data-poster-h>），
+      供本地截图脚本或其它工具使用；
+   2) ?export=1：在浏览器里直接根据当前页面代码实时绘制 PNG 并下载；
+   3) 页面右下角「导出 PNG」按钮：随时手动触发同一套实时绘制逻辑。
+   ========================================================= */
+(function exportTools(){
+  const params = new URLSearchParams(location.search);
+  const rootEl = document.documentElement;
+  const poster = document.querySelector('.poster');
+  const FILE_NAME = '寒假提分导航图.png';
+  // 渲染库已自托管在同仓库 assets/lib 下（离线 / 国内网络可用），CDN 仅作兜底
+  const LIB_URLS = [
+    '../../assets/lib/html-to-image.min.js',
+    'https://fastly.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js'
+  ];
+
+  /* ---- 布局模式（截图工具用） ---- */
+  if (params.has('render')) {
+    rootEl.classList.add('export-mode');
+    const setH = function(){
+      rootEl.dataset.posterH = Math.ceil(poster.getBoundingClientRect().height);
+    };
+    setH();
+    window.addEventListener('load', setH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+    setTimeout(setH, 1200);
+  }
+
+  /* ---- 浏览器内实时导出 + 文字编辑 ---- */
+  let dock, btn, editBtn, resetBtn, note, busy = false, noteMode = '';
+  const EDIT_TOGGLE_CLASS = 'editing';
+  const ORIGINAL_HTML = poster.innerHTML; // 初始文案快照，用于「还原文字」
+  const EDIT_SELECTORS = [
+    '.tag', '.streak span', '.stage-tab', '.stage-name', '.stage-sub',
+    '.plan-head span', 'table.plan th', '#plan-body td', '.goal-flag b', '.chk-t'
+  ].join(',');
+
+  function buildDock(){
+    if (dock) return;
+    dock = document.createElement('div');
+    dock.className = 'export-dock';
+    note = document.createElement('div');
+    note.className = 'export-note';
+
+    const actions = document.createElement('div');
+    actions.className = 'export-actions';
+
+    resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'export-btn mini';
+    resetBtn.textContent = '↺ 还原文字';
+    resetBtn.title = '恢复为页面初始文案';
+    resetBtn.addEventListener('click', function(){ resetText(); });
+
+    editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'export-btn edit';
+    editBtn.textContent = '✎ 编辑文字';
+    editBtn.addEventListener('click', function(){ setEditMode(!rootEl.classList.contains(EDIT_TOGGLE_CLASS)); });
+
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'export-btn';
+    btn.textContent = '⬇ 导出 PNG';
+    btn.addEventListener('click', function(){ exportPng(); });
+
+    actions.appendChild(resetBtn);
+    actions.appendChild(editBtn);
+    actions.appendChild(btn);
+    dock.appendChild(note);
+    dock.appendChild(actions);
+    document.body.appendChild(dock);
+  }
+
+  function setNote(html, show, mode){
+    if (!note) return;
+    note.innerHTML = html || '';
+    note.classList.toggle('show', !!show && !!html);
+    if (mode !== undefined) noteMode = show ? mode : '';
+  }
+
+  function applyEditable(on){
+    poster.querySelectorAll(EDIT_SELECTORS).forEach(function(el){
+      if (on) {
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+      } else {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      }
+    });
+  }
+
+  function setEditMode(on){
+    rootEl.classList.toggle(EDIT_TOGGLE_CLASS, !!on);
+    applyEditable(!!on);
+    if (editBtn) {
+      editBtn.textContent = on ? '✓ 完成编辑' : '✎ 编辑文字';
+      editBtn.classList.toggle('active', !!on);
+    }
+    if (on) {
+      setNote('点击任意文字即可直接修改；标题艺术字点击后按弹框输入。改完点「导出 PNG」，导出的就是修改后的内容。', true, 'edit');
+    } else if (noteMode === 'edit') {
+      setNote('', false, '');
+    }
+  }
+
+  function resetText(){
+    poster.innerHTML = ORIGINAL_HTML;
+    setEditMode(true);
+    setNote('已还原为初始文案，可继续编辑。', true, 'edit');
+  }
+
+  // 标题艺术字是 SVG <text>，用点击弹框方式修改
+  poster.addEventListener('click', function(e){
+    if (!rootEl.classList.contains(EDIT_TOGGLE_CLASS)) return;
+    const t = e.target && e.target.closest ? e.target.closest('text[data-edit-title]') : null;
+    if (!t) return;
+    const val = window.prompt('修改标题文字：', t.textContent);
+    if (val !== null && val.trim() !== '') t.textContent = val.trim();
+  });
+
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function(){ s.remove(); reject(new Error('load failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureLib(){
+    if (window.htmlToImage) return;
+    for (const url of LIB_URLS) {
+      try { await loadScript(url); } catch (e) {}
+      if (window.htmlToImage) return;
+    }
+    throw new Error('render library unavailable');
+  }
+
+  async function waitFonts(){
+    if (!document.fonts || !document.fonts.ready) return;
+    const timeout = new Promise(function(r){ setTimeout(r, 3000); });
+    try { await Promise.race([document.fonts.ready, timeout]); } catch (e) {}
+    try {
+      await Promise.race([
+        Promise.all([
+          document.fonts.load('500 16px "Noto Sans SC"'),
+          document.fonts.load('700 16px "Noto Sans SC"'),
+          document.fonts.load('900 16px "Noto Sans SC"')
+        ]),
+        new Promise(function(r){ setTimeout(r, 2500); })
+      ]);
+    } catch (e) {}
+  }
+
+  async function exportPng(){
+    if (busy) return;
+    busy = true;
+    buildDock();
+    btn.disabled = true;
+    if (editBtn) editBtn.disabled = true;
+    setNote('正在根据当前页面内容实时生成 PNG…', true, 'export');
+
+    const prevClass = rootEl.className;
+    const wasEditing = rootEl.classList.contains(EDIT_TOGGLE_CLASS);
+    try {
+      // 生成前退出编辑态：去掉可编辑描边与高亮，文字修改保留
+      if (wasEditing) { applyEditable(false); rootEl.classList.remove(EDIT_TOGGLE_CLASS); }
+
+      await waitFonts();
+      await ensureLib();
+
+      // 生成期间临时使用导出布局，避免窄屏 zoom / 深色外边距干扰
+      rootEl.classList.add('export-mode');
+      const width = 750;
+      const dataUrl = await window.htmlToImage.toPng(poster, {
+        pixelRatio: 2,
+        width: width,
+        height: Math.ceil(poster.getBoundingClientRect().height),
+        cacheBust: false,
+        skipFonts: true,
+        backgroundColor: 'transparent'
+      });
+
+      // 自动触发下载
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = FILE_NAME;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      if (params.has('debug')) rootEl.dataset.pngOut = dataUrl;
+      setNote('已根据当前内容生成 2 倍高清 PNG（' + (width * 2) + ' × ' + (Math.ceil(poster.getBoundingClientRect().height) * 2) + ' px）。<br>如未自动开始下载，<a href="' + dataUrl + '" download="' + FILE_NAME + '">点此保存</a>', true, 'export');
+    } catch (err) {
+      console.error('[export png]', err);
+      setNote('实时生成失败：' + (err && err.message ? err.message : err) + '，请稍后重试。', true, 'export');
+    } finally {
+      rootEl.className = prevClass;         // 还原 editing / export-mode 等类
+      if (wasEditing) applyEditable(true);  // 回到编辑态（保留刚修改的文字）
+      busy = false;
+      btn.disabled = false;
+      if (editBtn) editBtn.disabled = false;
+    }
+  }
+
+  buildDock();
+  if (params.has('export')) {
+    setNote('准备生成 PNG…', true);
+    const start = function(){ setTimeout(exportPng, 60); };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+  }
+})();
+</script>
+</body>
+</html>

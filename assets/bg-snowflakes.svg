@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420" width="750" height="420" role="img" aria-label="雪花星星背景装饰">
+  <defs>
+    <linearGradient id="snowSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5bb2f4"/><stop offset="1" stop-color="#d9f0ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="420" fill="url(#snowSky)"/>
+  <g fill="#ffffff">
+    <circle cx="60" cy="150" r="4"/><circle cx="180" cy="40" r="3"/>
+    <circle cx="520" cy="60" r="5"/><circle cx="640" cy="210" r="4"/>
+    <circle cx="700" cy="300" r="3"/><circle cx="40" cy="260" r="3"/>
+    <circle cx="360" cy="28" r="2.5"/><circle cx="600" cy="360" r="3"/>
+    <circle cx="95" cy="330" r="2.5"/>
+  </g>
+  <g fill="#fff27a">
+    <path d="M236 18 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+    <path d="M690 130 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+    <path d="M30 90 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"/>
+  </g>
+</svg>

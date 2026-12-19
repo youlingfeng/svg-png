@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 产物导航</title>
+<style>
+:root{
+  --bg:#0b1220;
+  --panel:#121d33;
+  --panel-2:#0f1829;
+  --line:#22314f;
+  --text:#e8f0ff;
+  --muted:#8fa4c7;
+  --blue:#3d9bf7;
+  --yellow:#ffd23c;
+  --green:#39c98a;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 420px at 12% -5%,rgba(61,155,247,.22),transparent 60%),
+    radial-gradient(800px 380px at 95% 0%,rgba(255,210,60,.1),transparent 55%),
+    var(--bg);
+  color:var(--text);line-height:1.5;
+  padding:38px 20px 60px;
+}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* 顶部 */
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 48px;
+  background:linear-gradient(140deg,#3d9bf7,#1556c9);box-shadow:0 8px 20px rgba(30,110,220,.45);
+}
+.logo svg{width:26px;height:26px}
+.brand h1{font-size:26px;font-weight:800;letter-spacing:1px}
+.brand p{font-size:13px;color:var(--muted);margin-top:2px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font-size:13px;color:#cfe3ff;background:rgba(61,155,247,.12);border:1px solid rgba(61,155,247,.3);border-radius:999px;padding:5px 13px;white-space:nowrap}
+.pill b{color:var(--yellow);font-weight:800}
+
+/* 菜单标题 */
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:.5px}
+.section-title::before{content:"";width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--blue),#1556c9)}
+.section-title small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.search{
+  display:flex;align-items:center;gap:8px;width:260px;max-width:48vw;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;
+}
+.search svg{width:15px;height:15px;flex:0 0 15px;opacity:.7}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:13.5px;font-family:inherit}
+.search input::placeholder{color:#61769b}
+
+/* 资源菜单列表 */
+.menu{display:flex;flex-direction:column;gap:14px}
+.item{
+  display:flex;align-items:stretch;gap:18px;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;transition:.2s;
+}
+.item:hover{border-color:rgba(61,155,247,.6);box-shadow:0 14px 30px rgba(5,20,60,.5);transform:translateY(-2px)}
+/* 缩略图：内嵌实时页面（iframe 缩放）+ 静态 preview.png 兜底 */
+.thumb{
+  position:relative;flex:0 0 150px;width:150px;aspect-ratio:750/960;border-radius:11px;overflow:hidden;
+  border:1px solid var(--line);background:#0a1528;
+}
+.thumb .thumb-fallback{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+}
+.thumb .thumb-frame{
+  position:absolute;left:0;top:0;width:750px;height:960px;border:0;background:#eef8ff;
+  transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .35s;
+}
+.thumb .thumb-frame.ready{opacity:1}
+.thumb .thumb-link{position:absolute;inset:0;z-index:3;text-decoration:none}
+.thumb .zoom{
+  position:absolute;right:7px;bottom:7px;z-index:4;pointer-events:none;font-size:11px;font-weight:700;color:#0b1220;
+  background:rgba(255,255,255,.92);border-radius:7px;padding:2px 8px;opacity:0;transition:.2s;
+}
+.thumb:hover .zoom{opacity:1}
+.thumb .noimg{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#61769b;text-align:center;padding:10px;
+}
+
+.info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
+.title-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.title-row h3{font-size:19px;font-weight:800;letter-spacing:.5px}
+.badge{font-size:11.5px;font-weight:700;color:#9fc4f5;background:rgba(61,155,247,.14);border:1px solid rgba(61,155,247,.3);border-radius:999px;padding:1px 9px}
+.badge.ok{color:#8fe8c0;background:rgba(57,201,138,.12);border-color:rgba(57,201,138,.35)}
+.desc{font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:12px;color:#b9d4f7;background:rgba(61,155,247,.09);border:1px solid rgba(61,155,247,.2);border-radius:7px;padding:2px 9px}
+.ops{display:flex;flex-direction:column;justify-content:center;gap:9px;flex:0 0 148px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;
+  font-size:13.5px;font-weight:800;cursor:pointer;border-radius:11px;padding:10px 10px;
+  border:1px solid var(--line);background:#16243e;color:#d6e6ff;font-family:inherit;transition:.15s;white-space:nowrap;
+}
+.btn:hover{border-color:#3d9bf7;color:#fff;background:#1a2f52}
+.btn.primary{background:linear-gradient(180deg,#3d9bf7,#1f6ed4);border-color:#3d9bf7;color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.gold{background:linear-gradient(180deg,#ffe97a,#ffc933);border-color:#ffd23c;color:#3d2a00}
+.btn.gold:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.empty{display:none;text-align:center;color:var(--muted);font-size:14px;padding:44px 0}
+
+/* 使用说明 */
+.tips{
+  margin-top:26px;background:rgba(61,155,247,.06);border:1px dashed rgba(61,155,247,.32);
+  border-radius:var(--radius);padding:15px 18px;font-size:13px;color:#a9c3e8;line-height:1.95;
+}
+.tips b{color:#e8f0ff}
+.tips code{font-family:Consolas,Menlo,monospace;color:#9fc4f5;background:rgba(61,155,247,.12);border-radius:5px;padding:1px 6px}
+footer.note{margin-top:22px;font-size:12.5px;color:#6f84a8;text-align:center;line-height:1.9}
+footer.note code{font-family:Consolas,Menlo,monospace;color:#9fc4f5;background:rgba(61,155,247,.1);border-radius:5px;padding:1px 6px}
+
+@media (max-width:720px){
+  .item{flex-direction:column}
+  .thumb{width:150px;flex-basis:auto}
+  .ops{flex-direction:row;flex-basis:auto}
+  .ops .btn{flex:1}
+  .list-head{flex-direction:column;align-items:flex-start}
+  .search{width:100%;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 顶部 ===== -->
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4z" fill="#fff" opacity=".95"/><path d="M13 14h7v6h-7z" fill="#ffd23c"/></svg>
+      </div>
+      <div>
+        <h1>AI 产物导航</h1>
+        <p>AI 生成作品集合 · 点击打开页面，或直接下载 PNG 图片使用</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="pill">资源总数 <b id="stat-total">0</b></span>
+    </div>
+  </header>
+
+  <!-- ===== 菜单标题 + 搜索 ===== -->
+  <div class="list-head">
+    <div class="section-title">资源列表<small>点击缩略图或「打开页面」在线查看</small></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#9fb6da" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#9fb6da" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="搜索资源名称…" autocomplete="off">
+    </label>
+  </div>
+
+  <!-- ===== 资源菜单（由下方 RESOURCES 渲染） ===== -->
+  <div class="menu" id="menu"></div>
+  <div class="empty" id="empty">没有匹配的资源</div>
+
+  <!-- ===== 使用说明 ===== -->
+  <div class="tips">
+    <b>在线使用：</b>「打开页面」查看可缩放的矢量页面，右下角点「✎ 编辑文字」可直接改标题、卡片、表格等所有文案，再点「⬇ 导出 PNG」即可导出修改后的 1500 × 1910 px 高清图（渲染库已自托管在 <code>assets/lib/</code>，离线可用，约 2~3 秒）；「导出 PNG ⬇」则直接按当前代码生成并下载。<br>
+    <b>缩略图：</b>左侧缩略图是<b>内嵌实时预览</b>（iframe 直接加载页面），改了页面代码会自动同步，无需手动生图；<code>preview.png</code> 仅作加载失败时的兜底占位，可选地用 <code>export-png.bat</code> 刷新。<br>
+    <b>新增资源：</b>复制一个资源文件夹到 <code>resources/&lt;资源名&gt;/</code>，在 <code>index.html</code> 底部 <code>RESOURCES</code> 数组加一条即可。
+  </div>
+
+  <footer class="note">本页与全部资源均为纯静态文件，使用相对路径；本地双击打开时链接会解析为 file:// 本地路径，部署到 GitHub Pages 后自动变为线上地址。</footer>
+</div>
+
+<script>
+/* =========================================================
+   资源清单 —— 新增产物只改这里
+   name     : 菜单显示名
+   badge    : 小标签（类型 / 主题）
+   desc     : 一句话说明
+   tags     : 特点标签
+   html     : 页面入口（相对本文件）
+   export   : 实时导出 PNG 的入口（打开页面并自动根据代码渲染下载）
+   png      : 缩略图 PNG（相对本文件）；没有则留空字符串
+   pngMeta  : 图片规格说明
+   ========================================================= */
+const RESOURCES = [
+  {
+    name:'寒假提分导航图',
+    badge:'HTML 海报 · 英语寒假班',
+    desc:'英语寒假提分计划宣传海报：两期课程卡片 + 7天学习安排表 + 期末目标，纯代码矢量绘制，文字清晰、可任意缩放。',
+    tags:['矢量页面','实时导出 PNG','可改字换色'],
+    html:'resources/hanjia-tifen/index.html',
+    export:'resources/hanjia-tifen/index.html?export=1',
+    png:'resources/hanjia-tifen/preview.png',
+    pngMeta:'导出 1500 × 1910 px · 2 倍高清'
+  }
+];
+
+(function render(){
+  const menu = document.getElementById('menu');
+  const empty = document.getElementById('empty');
+  const q = document.getElementById('q');
+
+  function draw(keyword){
+    const kw = (keyword || '').trim().toLowerCase();
+    const list = RESOURCES.filter(r => !kw || (r.name + r.desc + r.badge + r.tags.join('')).toLowerCase().includes(kw));
+    document.getElementById('stat-total').textContent = RESOURCES.length;
+    empty.style.display = list.length ? 'none' : 'block';
+
+    menu.innerHTML = list.map(r => {
+      const hasPng = !!r.png;
+      return `
+      <article class="item">
+        <div class="thumb">
+          ${hasPng
+            ? `<img class="thumb-fallback" src="${r.png}" alt="${r.name} 预览" loading="lazy">`
+            : `<span class="noimg">暂无预览</span>`}
+          ${r.html ? `<iframe class="thumb-frame" src="${r.html}?render=1" title="${r.name} 实时缩略预览" tabindex="-1" scrolling="no"></iframe>` : ''}
+          ${r.html ? `<a class="thumb-link" href="${r.html}" target="_blank" rel="noopener" title="打开页面"></a><span class="zoom">打开页面 ↗</span>` : ''}
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h3>${r.name}</h3>
+            <span class="badge">${r.badge}</span>
+            ${hasPng ? `<span class="badge ok">${r.pngMeta}</span>` : `<span class="badge">PNG 未生成</span>`}
+          </div>
+          <p class="desc">${r.desc}</p>
+          <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="ops">
+          <a class="btn primary" href="${r.html}" target="_blank" rel="noopener">打开页面 ↗</a>
+          ${r.export
+            ? `<a class="btn gold" href="${r.export}" target="_blank" rel="noopener" title="打开页面并根据代码实时渲染 PNG 下载">导出 PNG ⬇</a>`
+            : `<button class="btn gold" type="button" disabled>导出 PNG ⬇</button>`}
+        </div>
+      </article>`;
+    }).join('');
+
+    // 缩略图实时预览：按容器宽度等比缩放 750px 宽的页面
+    let thumbRO = null;
+    function fitThumb(frame){
+      if (!frame) return;
+      const w = frame.parentElement.clientWidth || 150;
+      frame.style.transform = 'scale(' + (w / 750) + ')';
+    }
+    menu.querySelectorAll('.thumb-frame').forEach(function(frame){
+      fitThumb(frame);
+      frame.addEventListener('load', function(){
+        fitThumb(frame);
+        frame.classList.add('ready');
+      });
+    });
+    if (window.ResizeObserver) {
+      thumbRO = new ResizeObserver(function(entries){
+        entries.forEach(function(en){ fitThumb(en.target.querySelector('.thumb-frame')); });
+      });
+      menu.querySelectorAll('.thumb').forEach(function(t){ thumbRO.observe(t); });
+    }
+  }
+
+  q.addEventListener('input', () => draw(q.value));
+  draw('');
+})();
+</script>
+</body>
+</html>

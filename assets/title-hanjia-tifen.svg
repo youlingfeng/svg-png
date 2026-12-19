@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 172" width="720" height="172" role="img" aria-label="寒假提分导航图">
+  <defs>
+    <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f2ff"/>
+    </linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff68a"/><stop offset=".5" stop-color="#ffd23c"/><stop offset="1" stop-color="#ff9a17"/>
+    </linearGradient>
+  </defs>
+  <g transform="skewX(-8)" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-weight="900">
+    <text x="34" y="110" font-size="88" letter-spacing="2"
+          fill="url(#gWhite)" stroke="#123f98" stroke-width="15" stroke-linejoin="round" paint-order="stroke">寒假提分</text>
+    <text x="392" y="116" font-size="100" letter-spacing="2"
+          fill="url(#gYellow)" stroke="#123f98" stroke-width="15" stroke-linejoin="round" paint-order="stroke">导航图</text>
+  </g>
+  <path d="M398 142 Q 530 168 694 128" fill="none" stroke="#123f98" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+  <path d="M398 142 Q 530 168 694 128" fill="none" stroke="url(#gYellow)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M676 110 L716 126 L688 156 Z" fill="#ffd23c" stroke="#123f98" stroke-width="5" stroke-linejoin="round"/>
+</svg>

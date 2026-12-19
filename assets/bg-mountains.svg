@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 300" width="750" height="300" role="img" aria-label="雪山背景装饰">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4dabf2"/><stop offset="1" stop-color="#bfe6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="300" fill="url(#bgSky)"/>
+  <path d="M0 300 L0 150 L60 96 L120 160 L190 92 L270 190 L340 120 L410 205 L455 170 L500 215 L500 300 Z" fill="#ffffff" opacity=".45"/>
+  <path d="M250 300 L320 180 L380 245 L450 150 L520 220 L590 120 L660 200 L720 150 L750 185 L750 300 Z" fill="#ffffff" opacity=".38"/>
+  <path d="M60 96 L92 128 L74 132 L60 118 L44 134 L30 122 Z" fill="#ffffff" opacity=".85"/>
+  <path d="M590 120 L622 160 L604 158 L590 142 L574 160 L560 152 Z" fill="#ffffff" opacity=".85"/>
+</svg>
