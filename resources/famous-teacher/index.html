@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名师辅导班</title>
+<link rel="stylesheet" href="../../assets/poster/poster-kit.css">
+<style>
+.poster{background:linear-gradient(180deg,#ff978c 0%,#ffb39a 26%,#ffd2a6 52%,#ffe9a8 100%);border-radius:26px}
+.logo{position:absolute;left:16px;top:12px;width:158px;z-index:5}
+
+/* 顶部：男孩 + 大标题 */
+.hero{position:relative;height:456px}
+.boy{position:absolute;left:0;top:60px;width:318px;z-index:3;filter:drop-shadow(0 12px 14px rgba(150,60,40,.25))}
+.htxt{position:absolute;right:24px;top:32px;width:430px;text-align:right;z-index:4}
+.htxt .pill{display:inline-block;background:#fff;color:#2f7fe8;font-size:30px;font-weight:900;letter-spacing:2px;border-radius:999px;padding:3px 22px;box-shadow:0 4px 0 rgba(200,80,60,.25)}
+.htxt h1{margin-top:8px;font-size:98px;font-weight:900;line-height:.98;letter-spacing:6px;color:#2f7fe8;text-shadow:-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,3px 3px 0 #fff,0 8px 0 rgba(30,90,180,.28)}
+.htxt h1 span{display:block}
+.htxt .slogan{position:relative;display:inline-block;margin-top:12px;font-size:37px;font-weight:900;color:#ff4433;letter-spacing:2px}
+.htxt .slogan::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-2px;height:12px;border:4px solid #ff4433;border-top:none;border-radius:0 0 50% 50%/0 0 100% 100%;transform:rotate(-1deg)}
+
+/* 活页纸 */
+.paper{position:relative;z-index:5;margin:-6px 24px 0;background:#fffdf3;border-radius:22px;padding:34px 30px 22px;box-shadow:0 10px 0 rgba(200,120,40,.22),0 20px 36px rgba(160,80,30,.28)}
+.rings{position:absolute;top:-21px;left:50%;transform:translateX(-50%);display:flex;gap:26px;z-index:6}
+.rings i{display:block;width:17px;height:40px;border:6px solid #3f97f0;border-radius:9px;background:#fff8e6;box-shadow:0 2px 0 rgba(20,80,160,.25)}
+
+.panel{border:2.5px solid #cfe6ff;border-radius:18px;overflow:hidden;background:#fff;margin-bottom:22px}
+.phead{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#2f86ef,#4aa6ff);color:#fff;font-size:31px;font-weight:900;letter-spacing:2px;padding:9px 20px}
+.phead svg{width:38px;height:38px;flex:0 0 38px;margin-left:auto}
+.prow{display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1.5px solid #e6f1fc}
+.prow:last-child{border-bottom:none}
+.adv-tag{flex:0 0 auto;background:#e8f4ff;border:2px solid #b5d9ff;color:#2f86ef;font-size:23px;font-weight:900;border-radius:999px;padding:3px 16px;white-space:nowrap}
+.prow .tx{font-size:22.5px;font-weight:800;color:#24406e;line-height:1.35}
+.dia::before{content:"";flex:0 0 12px;width:12px;height:12px;background:#2f86ef;transform:rotate(45deg);border-radius:2px}
+.prow .big-red{font-size:40px;font-weight:900;color:#ff3b2f;line-height:1;font-family:Arial,sans-serif}
+.prow .em{font-size:24px;font-weight:900;color:#1f3358}
+.prow .em b{color:#ff3b2f}
+
+/* 底部二维码 */
+.foot{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:18px;padding:4px 26px 26px}
+.foot .qr{flex:0 0 140px;width:140px;height:140px;border-radius:12px;background:#fff;padding:6px;box-shadow:0 6px 16px rgba(150,70,30,.25)}
+.foot .ftl{color:#ff3b2f;font-weight:900;line-height:1.45}
+.foot .ftl .l1{font-size:25px;letter-spacing:.5px}
+.foot .ftl .l2{font-size:30px;letter-spacing:1px;margin-top:4px}
+</style>
+</head>
+<body>
+<main class="poster">
+  <img class="logo" data-replace="Logo" src="../../assets/poster/ph-logo.svg" alt="logo">
+
+  <!-- 顶部 -->
+  <header class="hero">
+    <img class="boy" src="../../assets/characters/tutor-boy-trophy.png" alt="">
+    <div class="htxt">
+      <div class="pill" data-edit>名师辅导提分班</div>
+      <h1><span data-edit>名师</span><span data-edit>辅导班</span></h1>
+      <div class="slogan" data-edit>助你轻松提分</div>
+    </div>
+  </header>
+
+  <!-- 活页纸内容 -->
+  <section class="paper">
+    <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="panel">
+      <div class="phead"><span data-edit>名师资源 · 定制课程</span>
+        <svg viewBox="0 0 40 40"><path d="M6 12c5-3 10-3 14 0c4-3 9-3 14 0v18c-5-3-10-3-14 0c-4-3-9-3-14 0z" fill="#fff" stroke="#1f6ed4" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 12v18" stroke="#1f6ed4" stroke-width="2.4"/></svg>
+      </div>
+      <div class="prow"><span class="adv-tag" data-edit>优势一</span><span class="tx" data-edit>因材施教，根据学生情况定制班级</span></div>
+      <div class="prow"><span class="adv-tag" data-edit>优势二</span><span class="tx" data-edit>同步学校教材，开学先人一步</span></div>
+      <div class="prow"><span class="adv-tag" data-edit>优势三</span><span class="tx" data-edit>名师安排，专业聘请资深老师教学</span></div>
+      <div class="prow"><span class="adv-tag" data-edit>优势四</span><span class="tx" data-edit>专业授课教室，同步校园智能软件</span></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:0">
+      <div class="phead"><span data-edit>限时优惠 · 助力暑假</span>
+        <svg viewBox="0 0 40 40"><path d="M6 12c5-3 10-3 14 0c4-3 9-3 14 0v18c-5-3-10-3-14 0c-4-3-9-3-14 0z" fill="#fff" stroke="#1f6ed4" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 12v18" stroke="#1f6ed4" stroke-width="2.4"/></svg>
+      </div>
+      <div class="prow dia"><span class="tx" data-edit>提前报名享受</span><span class="big-red"><span data-edit>¥999</span></span><span class="tx" data-edit>元预售价格</span></div>
+      <div class="prow dia"><span class="tx em" data-edit>学员老带新：老学员享受 <b>8.5</b> 折优惠<br>新学员享受 <b>100</b> 立减金</span></div>
+      <div class="prow dia"><span class="tx" data-edit>报名就送全套自编精选教材一套</span></div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="foot">
+    <img class="qr" data-replace="二维码" src="../../assets/poster/ph-qr.svg" alt="二维码">
+    <div class="ftl">
+      <div class="l1" data-edit>扫码参与预约课程 | 报名送好礼</div>
+      <div class="l2" data-edit>仅有40个名额先到有惊喜</div>
+    </div>
+  </footer>
+</main>
+<script>window.POSTER_KIT = { fileName: '名师辅导班.png' };</script>
+<script src="../../assets/poster/poster-kit.js"></script>
+</body>
+</html>

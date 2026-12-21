@@ -9,6 +9,20 @@ AI 生成作品的静态导航站：首页列出全部资源，点开即可在�
 - **访客 / 线上（实时渲染 + 在线改字）**：点击导航页的「导出 PNG ⬇」或在页面右下角点「⬇ 导出 PNG」。页面会用自托管的 [html-to-image](https://github.com/bubkoo/html-to-image)（位于 `assets/lib/html-to-image.min.js`，约 20 KB，**不依赖外部 CDN**）把 `.poster` 节点按 2 倍像素比（1500×1910 px）直接绘制成 PNG 并自动下载，修改代码后导出结果即时生效，无需预先存图；离线也能用（CDN 仅作为加载失败时的兜底）。
 - **在线编辑文字后再导出**：页面右下角「✎ 编辑文字」进入编辑态，可直接点击修改标签、标语、两期课程卡片、7 天计划表、期末目标等全部文案（标题艺术字为 SVG，点击后按弹框输入）；改完点「⬇ 导出 PNG」即按修改后的内容出图，支持「↺ 还原文字」一键恢复初始文案。编辑仅作用于当前浏览会话，不写回源码。
 - **缩略图实时同步**：导航页左侧缩略图是 **iframe 内嵌实时预览**（加载 `index.html?render=1` 后等比缩放），页面代码一改缩略图自动同步，无需手动生图。`preview.png` 仅作 iframe 加载失败时的兜底占位图，可选地用 `export-png.bat` 刷新。
+- **招生海报模板（Logo / 二维码 / 电话可替换）**：7 张培训托管类海报共用 `assets/poster/poster-kit.js`：右下角「✎ 编辑文字」后，所有文案（标题、价格、电话、地址等）可直接点选修改；带 `data-replace` 的 Logo、二维码点击即可从本地上传图片替换；再点「⬇ 导出 PNG」即按当前内容导出 2 倍高清 PNG。
+
+## 资源列表
+
+| 菜单名 | 路径 | 可替换项 |
+| --- | --- | --- |
+| 寒假提分导航图 | `resources/hanjia-tifen/` | 全部文案（SVG 艺术字弹框输入） |
+| 暑期托管班招生 | `resources/summer-care/` | 二维码、电话、全部文案 |
+| 寒假托管班招生 | `resources/winter-care/` | Logo、二维码、电话、全部文案 |
+| 辅导特训营寒假班 | `resources/winter-camp/` | 二维码、电话、地址、全部文案 |
+| 名师辅导班 | `resources/famous-teacher/` | Logo、二维码、全部文案 |
+| 绘画班招生 | `resources/art-class/` | 二维码、电话、地址、全部文案 |
+| 开挂学英语 | `resources/english-class/` | Logo、二维码、全部文案 |
+| 书法培训招生 | `resources/calligraphy/` | Logo、二维码、全部文案 |
 
 ## 目录结构
 
@@ -17,16 +31,36 @@ svg-png/
 ├─ index.html                     # 导航首页（GitHub Pages 入口）
 ├─ svg-imgs.html                  # 旧入口，自动跳转到 index.html
 ├─ resources/
-│  └─ hanjia-tifen/               # 资源：寒假提分导航图
-│     ├─ index.html               # 矢量海报页面（HTML + CSS + 内联 SVG，含在线编辑 + 实时导出 PNG 逻辑）
-│     └─ preview.png              # 首页缩略图兜底（由 export-png.bat 本地刷新，可选）
+│  ├─ hanjia-tifen/               # 资源：寒假提分导航图（独立整套逻辑）
+│  │  ├─ index.html
+│  │  └─ preview.png              # 首页缩略图兜底（由 export-png.bat 本地刷新，可选）
+│  ├─ summer-care/                # 暑假托管班招生
+│  ├─ winter-care/                # 寒假托管班招生
+│  ├─ winter-camp/                # 辅导特训营寒假班
+│  ├─ famous-teacher/             # 名师辅导班
+│  ├─ art-class/                  # 绘画班招生
+│  ├─ english-class/              # 开挂学英语
+│  └─ calligraphy/                # 书法培训招生
 ├─ export-png.ps1                 # 可选：用 Chrome/Edge 无头模式刷新 preview.png 兜底缩略图
 ├─ export-png.bat                 # 双击运行上面脚本
 ├─ .nojekyll                      # 关闭 GitHub Pages 的 Jekyll 处理
 └─ assets/
    ├─ lib/html-to-image.min.js    # 自托管渲染库（实时导出 PNG 用，勿删）
+   ├─ poster/                     # 招生海报通用工具包
+   │  ├─ poster-kit.css           # 海报页底 / 编辑态高亮 / 底部按钮条
+   │  ├─ poster-kit.js            # 改字、换图、导出 PNG、?render=1 / ?export=1 / ?debug=1
+   │  ├─ ph-logo.svg              # Logo 占位图（透明底虚线框）
+   │  └─ ph-qr.svg                # 二维码占位图
+   ├─ characters/                 # 3D Q 版人物透明贴纸（6 张，各海报顶部人物）
    └─ *.svg                       # 早期从海报拆出的独立 SVG 素材（可选，未被首页引用）
 ```
+
+## 招生海报怎么写新的一页
+
+1. 在 `resources/<slug>/index.html` 引入 `../../assets/poster/poster-kit.css` 与 `poster-kit.js`，页面主体用 `<main class="poster">…</main>`，宽 750px、高度自适应。
+2. 需要可改的文字加 `data-edit`；需要可替换的图片写成 `<img data-replace="Logo" src="../../assets/poster/ph-logo.svg">`（二维码同理用 `ph-qr.svg`）。
+3. 页面底部写 `<script>window.POSTER_KIT = { fileName: '导出文件名.png' };</script>`。
+4. 在根目录 `index.html` 的 `RESOURCES` 追加一条（`html` 指向页面，`export` 指向 `页面?export=1`，`png` 可留空，缩略图走 iframe 实时预览）。
 
 ## 部署到 GitHub Pages
 

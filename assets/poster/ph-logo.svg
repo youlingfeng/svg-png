@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">
+  <rect x="4" y="4" width="192" height="92" rx="14" fill="#ffffff" fill-opacity=".92" stroke="#5b9bf0" stroke-width="3" stroke-dasharray="9 6"/>
+  <circle cx="46" cy="50" r="24" fill="#2f86ef"/>
+  <path d="M46 34 l5.2 10.6 11.8 1.7 -8.5 8.3 2 11.7 -10.5 -5.5 -10.5 5.5 2 -11.7 -8.5 -8.3 11.8 -1.7 z" fill="#ffffff"/>
+  <text x="82" y="49" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" fill="#1c5ec7" letter-spacing="1">LOGO</text>
+  <text x="83" y="70" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="14" font-weight="700" fill="#6ea3ea">点击替换 Logo</text>
+</svg>

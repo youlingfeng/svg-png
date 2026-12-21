@@ -166,7 +166,7 @@ footer.note code{font-family:Consolas,Menlo,monospace;color:#9fc4f5;background:r
 
   <!-- ===== 使用说明 ===== -->
   <div class="tips">
-    <b>在线使用：</b>「打开页面」查看可缩放的矢量页面，右下角点「✎ 编辑文字」可直接改标题、卡片、表格等所有文案，再点「⬇ 导出 PNG」即可导出修改后的 1500 × 1910 px 高清图（渲染库已自托管在 <code>assets/lib/</code>，离线可用，约 2~3 秒）；「导出 PNG ⬇」则直接按当前代码生成并下载。<br>
+    <b>在线使用：</b>「打开页面」查看可缩放的矢量页面，右下角点「✎ 编辑文字」可直接改标题、卡片、价格、电话等所有文案；带橙色虚线框的 <b>Logo / 二维码</b> 点击即可上传替换图片；再点「⬇ 导出 PNG」即可导出 2 倍高清图（寒假提分图 1500 × 1910 px，招生海报宽 1500 px × 高度自适应；渲染库已自托管在 <code>assets/lib/</code>，离线可用，约 1~3 秒）；「导出 PNG ⬇」则直接按当前代码生成并下载。<br>
     <b>缩略图：</b>左侧缩略图是<b>内嵌实时预览</b>（iframe 直接加载页面），改了页面代码会自动同步，无需手动生图；<code>preview.png</code> 仅作加载失败时的兜底占位，可选地用 <code>export-png.bat</code> 刷新。<br>
     <b>新增资源：</b>复制一个资源文件夹到 <code>resources/&lt;资源名&gt;/</code>，在 <code>index.html</code> 底部 <code>RESOURCES</code> 数组加一条即可。
   </div>
@@ -196,6 +196,76 @@ const RESOURCES = [
     export:'resources/hanjia-tifen/index.html?export=1',
     png:'resources/hanjia-tifen/preview.png',
     pngMeta:'导出 1500 × 1910 px · 2 倍高清'
+  },
+  {
+    name:'暑期托管班招生',
+    badge:'HTML 海报 · 暑假托管',
+    desc:'暑假全天托管招生海报：托管时间 + 限时福利 1980 元/15天 + 课程内容 + 报名时间条，橙青撞色网格风，含人物贴纸。',
+    tags:['托管招生','可换二维码/电话','可编辑文案','实时导出 PNG'],
+    html:'resources/summer-care/index.html',
+    export:'resources/summer-care/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
+  },
+  {
+    name:'寒假托管班招生',
+    badge:'HTML 海报 · 寒假托管',
+    desc:'寒假托管班招生海报：限时报名三人抱团 999 元 + 我们的优势 + 托管内容丰富 + 特色服务，蓝黄渐变风，Logo/二维码/电话均可替换。',
+    tags:['托管招生','可换 Logo','可换二维码/电话','实时导出 PNG'],
+    html:'resources/winter-care/index.html',
+    export:'resources/winter-care/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
+  },
+  {
+    name:'辅导特训营寒假班',
+    badge:'HTML 海报 · 寒假辅导',
+    desc:'辅导特训营寒假班海报：01 课程亮点 + 02 课程内容 + 三人成团 9.9 元试听 + 扫码报名，橙红棋盘格风，二维码/电话可替换。',
+    tags:['特训营招生','可换二维码/电话','可编辑文案','实时导出 PNG'],
+    html:'resources/winter-camp/index.html',
+    export:'resources/winter-camp/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
+  },
+  {
+    name:'名师辅导班',
+    badge:'HTML 海报 · 名师提分',
+    desc:'名师辅导班海报：名师资源·定制课程（优势一至四）+ 限时优惠·助力暑假（999 元预售价、老带新优惠），活页笔记风，Logo/二维码可替换。',
+    tags:['名师辅导','可换 Logo','可换二维码','实时导出 PNG'],
+    html:'resources/famous-teacher/index.html',
+    export:'resources/famous-teacher/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
+  },
+  {
+    name:'绘画班招生',
+    badge:'HTML 海报 · 艺术培训',
+    desc:'绘画班招生海报：Hi~小艺术家 + 仅 28.8 元试听爆炸贴 + 开班时间 + 三条优惠活动，天蓝彩屑风，二维码/电话/地址可替换。',
+    tags:['绘画招生','可换二维码/电话','可编辑文案','实时导出 PNG'],
+    html:'resources/art-class/index.html',
+    export:'resources/art-class/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
+  },
+  {
+    name:'开挂学英语',
+    badge:'HTML 海报 · 英语提分',
+    desc:'开挂学英语海报：30 天名师陪考 + 课程优势四胶囊 + 限时 299 元（限量 800 名）+ 10 节大咖直播课，橙红网格纸风，Logo/二维码可替换。',
+    tags:['英语培训','可换 Logo','可换二维码','实时导出 PNG'],
+    html:'resources/english-class/index.html',
+    export:'resources/english-class/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
+  },
+  {
+    name:'书法培训招生',
+    badge:'HTML 海报 · 国风书法',
+    desc:'书法培训招生海报：圆环书法大字 + 祥云题字 + 培训项目 + 招收对象 + ¥399 限时价 + 扫码报名，水墨宣纸风，折扇/毛笔/桃花手绘装饰。',
+    tags:['书法培训','国风水墨','可换 Logo/二维码','实时导出 PNG'],
+    html:'resources/calligraphy/index.html',
+    export:'resources/calligraphy/index.html?export=1',
+    png:'',
+    pngMeta:'750 × 自适应 · 2 倍高清'
   }
 ];
 
@@ -218,14 +288,14 @@ const RESOURCES = [
           ${hasPng
             ? `<img class="thumb-fallback" src="${r.png}" alt="${r.name} 预览" loading="lazy">`
             : `<span class="noimg">暂无预览</span>`}
-          ${r.html ? `<iframe class="thumb-frame" src="${r.html}?render=1" title="${r.name} 实时缩略预览" tabindex="-1" scrolling="no"></iframe>` : ''}
+          ${r.html ? `<iframe class="thumb-frame" src="${r.html}?render=1" title="${r.name} 实时缩略预览" tabindex="-1" scrolling="no" loading="lazy"></iframe>` : ''}
           ${r.html ? `<a class="thumb-link" href="${r.html}" target="_blank" rel="noopener" title="打开页面"></a><span class="zoom">打开页面 ↗</span>` : ''}
         </div>
         <div class="info">
           <div class="title-row">
             <h3>${r.name}</h3>
             <span class="badge">${r.badge}</span>
-            ${hasPng ? `<span class="badge ok">${r.pngMeta}</span>` : `<span class="badge">PNG 未生成</span>`}
+            ${hasPng ? `<span class="badge ok">${r.pngMeta}</span>` : `<span class="badge ok">${r.pngMeta || '2 倍高清 · 实时导出'}</span>`}
           </div>
           <p class="desc">${r.desc}</p>
           <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>

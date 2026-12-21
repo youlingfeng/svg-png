@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辅导特训营寒假班</title>
+<link rel="stylesheet" href="../../assets/poster/poster-kit.css">
+<style>
+.poster{background:#ff6a2e;border-radius:26px}
+.poster::before{content:"";position:absolute;left:0;top:0;right:0;height:330px;background-image:linear-gradient(90deg,rgba(255,255,255,.13) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.13) 50%,transparent 50%);background-size:64px 64px;pointer-events:none}
+.hero{position:relative;height:440px}
+.ttl{position:absolute;left:40px;top:38px;z-index:3;transform:rotate(-5deg);transform-origin:left top}
+.chip1{display:inline-block;background:#fff;color:#ff4d1f;font-size:70px;font-weight:900;letter-spacing:3px;line-height:1.16;padding:0 20px;border:3px solid #ffd23c;border-radius:12px;box-shadow:6px 6px 0 #ffd23c}
+.chip2{display:inline-block;background:#2f7fe8;color:#fff;font-size:92px;font-weight:900;letter-spacing:6px;line-height:1.12;padding:0 24px 6px;border-radius:12px;margin-top:8px;box-shadow:6px 6px 0 rgba(20,60,150,.4);transform:rotate(-2deg)}
+.chipsmall{display:inline-block;background:#2f7fe8;color:#fff;font-size:25px;font-weight:800;letter-spacing:2px;padding:4px 20px;margin-top:12px;transform:skewX(-12deg);border-radius:4px;box-shadow:4px 4px 0 rgba(20,60,150,.35)}
+.chipsmall span{display:inline-block;transform:skewX(12deg)}
+.target{position:absolute;left:468px;top:10px;width:106px;z-index:2;transform:rotate(12deg);filter:drop-shadow(0 6px 6px rgba(100,30,0,.25))}
+.podium{position:absolute;right:206px;top:340px;width:152px;height:240px;background:linear-gradient(180deg,#dc9f5c,#b67635);border-radius:8px;z-index:2;box-shadow:inset -14px 0 0 rgba(120,60,10,.18)}
+.podium::before{content:"";position:absolute;left:-16px;top:-20px;width:184px;height:26px;background:linear-gradient(180deg,#f0c084,#d59a53);border-radius:8px;box-shadow:0 4px 0 rgba(100,50,10,.25)}
+.podium::after{content:"";position:absolute;left:26px;top:40px;width:100px;height:12px;border-radius:6px;background:rgba(100,50,10,.25);box-shadow:0 34px 0 rgba(100,50,10,.2),0 68px 0 rgba(100,50,10,.15)}
+.girl{position:absolute;right:12px;top:104px;width:326px;z-index:4;filter:drop-shadow(0 12px 14px rgba(110,40,0,.3))}
+
+/* 白色内容纸 */
+.paper{position:relative;z-index:5;background:#fff;border-radius:28px;margin:-18px 24px 0;padding:22px 32px 16px;box-shadow:0 8px 0 rgba(120,40,0,.22),0 18px 34px rgba(100,40,0,.28)}
+.shead{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.no{font-size:60px;font-weight:900;font-style:italic;color:#2f7fe8;line-height:1;font-family:Arial,Helvetica,sans-serif;text-shadow:3px 3px 0 #d6e9ff}
+.st{font-size:37px;font-weight:900;color:#1c2b45;letter-spacing:1px;position:relative;padding-bottom:11px}
+.st::after{content:"";position:absolute;left:0;right:-8px;bottom:0;height:9px;border-radius:6px;background:linear-gradient(90deg,#2f7fe8,#7fc0ff)}
+.hl-row{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.tag{flex:0 0 132px;background:#2f7fe8;color:#fff;font-size:22px;font-weight:900;font-style:italic;text-align:center;padding:4px 0;transform:skewX(-10deg);border-radius:4px;box-shadow:3px 3px 0 #cfe3ff}
+.tag span{display:inline-block;transform:skewX(10deg)}
+.txt{font-size:22.5px;font-weight:800;color:#243247;line-height:1.35}
+.course-items{display:flex;gap:9px;margin:4px 0 16px}
+.ci{flex:1;background:#ffec9e;color:#8a5200;text-align:center;font-weight:900;font-size:25px;padding:11px 0 9px;clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%);line-height:1.15}
+.ci small{display:block;font-size:15px;font-weight:800;opacity:.85}
+.promo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#2676e0,#3f97f5);border-radius:16px;padding:11px 12px 11px 24px;color:#fff;margin-bottom:14px}
+.promo .l b{display:block;font-size:29px;font-weight:900;letter-spacing:1px}
+.promo .l span{display:block;font-size:19px;opacity:.92;margin-top:2px}
+.promo .r{flex:0 0 120px;background:#ff5a1f;border-radius:12px;text-align:center;padding:6px 0 5px;transform:rotate(2deg);box-shadow:0 4px 0 rgba(150,40,0,.3)}
+.promo .r b{display:block;font-size:37px;font-weight:900;line-height:1.05}
+.promo .r span{font-size:20px;font-weight:800}
+.qrbox{display:flex;justify-content:center;margin:0 0 6px}
+.qrwrap{display:flex;align-items:center;gap:12px;background:#fff6c9;border:2.5px solid #ffd23c;border-radius:18px;padding:10px 22px 10px 14px}
+.vr{writing-mode:vertical-rl;font-size:30px;font-weight:900;color:#1c3f8f;letter-spacing:5px}
+.qrwrap img{width:142px;height:142px;border-radius:8px;background:#fff}
+
+/* 底部 */
+.footer{position:relative;z-index:5;background:linear-gradient(180deg,#46a0f5,#2f86ea);color:#fff;margin-top:16px;padding:22px 34px 26px;overflow:hidden}
+.wm{position:absolute;right:-14px;bottom:-30px;font-family:Arial,Helvetica,sans-serif;font-size:126px;font-weight:900;letter-spacing:5px;color:rgba(255,255,255,.15);white-space:nowrap;line-height:1;pointer-events:none}
+.frow{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hot{display:flex;align-items:center;gap:10px}
+.hot svg{width:46px;height:46px;flex:0 0 46px}
+.hot small{display:block;font-size:16px;font-weight:800;opacity:.92;letter-spacing:1px}
+.hot b{display:block;font-size:34px;font-weight:900;letter-spacing:1px;line-height:1.1}
+.faddr{text-align:right;font-size:13px;font-weight:600;line-height:1.7;opacity:.95}
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 顶部标题 + 人物 -->
+  <header class="hero">
+    <div class="ttl">
+      <div class="chip1" data-edit>辅导特训营</div><br>
+      <div class="chip2" data-edit>寒假班</div><br>
+      <div class="chipsmall"><span data-edit>假期备战 决胜出击</span></div>
+    </div>
+    <svg class="target" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="#fff"/><circle cx="60" cy="60" r="52" fill="none" stroke="#2f7fe8" stroke-width="10"/>
+      <circle cx="60" cy="60" r="33" fill="#7fc0ff"/><circle cx="60" cy="60" r="18" fill="#fff"/>
+      <circle cx="60" cy="60" r="8" fill="#ff5a1f"/>
+      <path d="M62 58 L108 18" stroke="#ffd23c" stroke-width="8" stroke-linecap="round"/>
+      <path d="M92 16 l18 0 0 18" fill="none" stroke="#ffd23c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="podium"></div>
+    <img class="girl" src="../../assets/characters/winter-class-girl.png" alt="">
+  </header>
+
+  <!-- 白色内容区 -->
+  <section class="paper">
+    <div class="shead"><span class="no">01</span><span class="st" data-edit>课程亮点</span></div>
+    <div class="hl-row"><div class="tag"><span data-edit>实力师资</span></div><div class="txt" data-edit>明星教学教研团队，平均教龄10年+</div></div>
+    <div class="hl-row"><div class="tag"><span data-edit>超强督学</span></div><div class="txt" data-edit>10人专属小班学习群，1V1专属督学</div></div>
+    <div class="hl-row"><div class="tag"><span data-edit>配套教案</span></div><div class="txt" data-edit>30本精编图书、练习册免费赠送</div></div>
+
+    <div class="shead" style="margin-top:18px"><span class="no">02</span><span class="st" data-edit>课程内容</span></div>
+    <div class="course-items">
+      <div class="ci"><span data-edit>60天</span><small data-edit>训练</small></div>
+      <div class="ci"><span data-edit>1000</span><small data-edit>题练习</small></div>
+      <div class="ci"><span data-edit>50场</span><small data-edit>小测</small></div>
+      <div class="ci"><span data-edit>10次</span><small data-edit>模拟</small></div>
+    </div>
+
+    <div class="promo">
+      <div class="l"><b data-edit>三人成团价 ▸</b><span data-edit>原价188元三节课程</span></div>
+      <div class="r"><b data-edit>9.9元</b><span data-edit>试听</span></div>
+    </div>
+
+    <div class="qrbox">
+      <div class="qrwrap">
+        <div class="vr" data-edit>扫码报名</div>
+        <img data-replace="二维码" src="../../assets/poster/ph-qr.svg" alt="二维码">
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <div class="wm">EDUCATION</div>
+    <div class="frow">
+      <div class="hot">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#fff"/><path d="M15 12c3 0 6 6 5 9l-3 3c3 5 7 9 12 12l3-3c3-1 9 2 9 5 0 3-3 5-6 5C20 43 5 28 5 13c0-3 2-5 5-5z" fill="#2f7fe8" transform="translate(3 0) scale(.92)"/></svg>
+        <div><small data-edit>报名热线</small><b data-edit>021-8888 8888</b></div>
+      </div>
+      <div class="faddr">
+        <div data-edit>地址：上海市浦东新区秀浦路888号6号2层</div>
+        <div data-edit>邮箱：xxx@163.com　网址：www.xxx.com</div>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>window.POSTER_KIT = { fileName: '辅导特训营寒假班.png' };</script>
+<script src="../../assets/poster/poster-kit.js"></script>
+</body>
+</html>

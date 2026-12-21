@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暑期托管班招生</title>
+<link rel="stylesheet" href="../../assets/poster/poster-kit.css">
+<style>
+.poster{background:#f4f6f9;background-image:linear-gradient(#e8ebf0 1.5px,transparent 1.5px),linear-gradient(90deg,#e8ebf0 1.5px,transparent 1.5px);background-size:44px 44px;border-radius:26px;padding-bottom:0}
+.blob-orange{position:absolute;right:0;top:470px;width:330px;height:700px;background:#ff5a1f;clip-path:polygon(38% 0,100% 4%,100% 100%,0 100%,10% 62%);z-index:0}
+.blob-teal{position:absolute;left:0;top:1050px;width:300px;height:460px;background:#18b79c;clip-path:polygon(0 12%,55% 0,100% 34%,82% 100%,0 100%);opacity:.92;z-index:0}
+.flower{position:absolute;z-index:2}
+.hero{position:relative;z-index:3;padding:34px 36px 0}
+.title{transform:rotate(-5deg);transform-origin:left top;margin-left:8px}
+.title .l1{display:block;font-size:82px;font-weight:900;color:#202a38;letter-spacing:3px;line-height:1.05;text-shadow:5px 5px 0 rgba(255,255,255,.9)}
+.title .l1 .g{color:#12a37f}
+.title .l2{display:inline-block;font-size:124px;font-weight:900;color:#1f2937;letter-spacing:4px;line-height:1.08;text-shadow:6px 6px 0 #fff}
+.pill-main{position:relative;z-index:4;display:inline-flex;align-items:center;gap:8px;background:#11a882;color:#fff;font-size:30px;font-weight:900;border-radius:999px;padding:8px 26px;margin-top:18px;box-shadow:0 5px 0 rgba(10,100,80,.25);letter-spacing:1px}
+.pill-main i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffe14d;color:#0f7d62;font-style:normal;font-size:20px;font-weight:900}
+.tagline{position:relative;z-index:4;margin-top:14px;font-size:21px;font-weight:900;color:#334155;letter-spacing:16px}
+.mascot{position:absolute;right:8px;top:58px;width:322px;z-index:3;filter:drop-shadow(0 12px 14px rgba(20,40,70,.18))}
+
+/* 白色卡片 */
+.card{position:relative;z-index:4;background:#fff;border:3px solid #1f2d3d;border-radius:24px;margin:52px 44px 0;padding:26px 26px 22px;box-shadow:7px 7px 0 rgba(31,45,61,.14)}
+.card-tab{position:absolute;top:-27px;left:22px;display:inline-flex;align-items:center;gap:8px;background:#12a882;color:#fff;font-size:26px;font-weight:900;border-radius:999px;padding:7px 24px;letter-spacing:1px;box-shadow:0 4px 0 rgba(10,100,80,.25)}
+.card-tab svg{width:26px;height:26px}
+.card-tab.orange{background:#ff6a2a;box-shadow:0 4px 0 rgba(170,60,10,.25)}
+.rows{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.row{display:flex;align-items:center;gap:12px;font-size:24px;color:#1f2d3d;line-height:1.4}
+.row .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#1f2d3d}
+.row b{font-weight:900;white-space:nowrap}
+.row .r{margin-left:auto;font-size:22px;font-weight:800;color:#334155}
+
+.flex-card{display:flex;align-items:center;gap:16px}
+.big-stack{font-size:58px;font-weight:900;color:#1f2937;line-height:1.02;letter-spacing:2px;white-space:nowrap}
+.play{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:#12a882;display:grid;place-items:center}
+.play.orange{background:#ff6a2a}
+.play svg{width:24px;height:24px;margin-left:3px}
+.price-line{display:flex;align-items:baseline;gap:6px;font-weight:900;color:#12a882}
+.price-line .num{font-size:52px;line-height:1}
+.price-line .unit{font-size:24px}
+.benefit{flex:1;display:flex;flex-direction:column;gap:8px}
+.benefit div{font-size:22px;font-weight:800;color:#1f2d3d;display:flex;align-items:center;gap:8px}
+.benefit div::before{content:"";width:7px;height:7px;border-radius:50%;background:#1f2d3d;flex:0 0 7px}
+
+.course-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.course-grid div{font-size:22px;font-weight:800;color:#1f2d3d;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.course-grid div::before{content:"";width:7px;height:7px;border-radius:50%;background:#12a882;flex:0 0 7px}
+
+.sign-band{position:relative;z-index:4;margin:34px -40px 0;transform:rotate(-2deg);background:#ff6a2a;color:#fff;text-align:center;font-size:29px;font-weight:900;letter-spacing:2px;padding:12px 0;box-shadow:0 6px 0 rgba(150,50,0,.2)}
+
+.footer{position:relative;z-index:4;margin-top:34px;background:linear-gradient(180deg,#22c3a6 0%,#12a98e 100%);padding:28px 40px 30px;display:flex;align-items:center;gap:22px}
+.footer .qr{flex:0 0 146px;width:146px;height:146px;border-radius:12px;background:#fff;padding:7px}
+.footer .info{flex:1;min-width:0;color:#fff}
+.footer .gift{font-size:31px;font-weight:900;letter-spacing:1px;line-height:1.25}
+.footer .limit{margin-top:6px;font-size:21px;font-weight:800;letter-spacing:12px;opacity:.96}
+.footer .phone{margin-top:10px;display:flex;align-items:center;gap:8px}
+.footer .phone .vip{font-size:20px;font-weight:900;color:#ffe14d;letter-spacing:1px}
+.footer .phone .num{font-size:34px;font-weight:900;letter-spacing:1px}
+.footer .addr{margin-top:2px;font-size:14px;opacity:.9}
+</style>
+</head>
+<body>
+<main class="poster">
+  <!-- 背景色块与小花 -->
+  <div class="blob-orange"></div>
+  <div class="blob-teal"></div>
+  <svg class="flower" style="left:38px;top:20px;width:78px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#3da5f4"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+  <svg class="flower" style="left:362px;top:26px;width:52px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ff7a33"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+  <svg class="flower" style="left:36px;top:318px;width:56px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#6f63f5"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+  <svg class="flower" style="left:318px;top:322px;width:34px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ff5a6e"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+  <svg class="flower" style="right:16px;top:1010px;width:92px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ffd02e"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+
+  <!-- 标题区 -->
+  <header class="hero">
+    <h1 class="title">
+      <span class="l1">暑假<span class="g">托管班</span></span>
+      <span class="l2">招生啦</span>
+    </h1>
+    <div class="pill-main"><i>✓</i><span data-edit>暑假全天托管</span></div>
+    <div class="tagline" data-edit>孩子开心 家长放心</div>
+  </header>
+  <img class="mascot" src="../../assets/characters/summer-care-girl.png" alt="">
+
+  <!-- 托管时间 -->
+  <section class="card">
+    <div class="card-tab">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2.4"/><path d="M12 7v5l3.2 2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-edit>托管时间</span>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="dot"></span><b data-edit>7月15日-8月2日</b><span class="r" data-edit>每周一至周五 09:00-17:00</span></div>
+      <div class="row"><span class="dot"></span><b data-edit>8月5日-8月23日</b><span class="r" data-edit>包含一顿午餐+零食点心</span></div>
+    </div>
+  </section>
+
+  <!-- 限时福利 -->
+  <section class="card">
+    <div class="card-tab orange"><span data-edit>限时福利</span></div>
+    <div class="flex-card" style="margin-top:8px">
+      <div class="big-stack" data-edit>限时<br>福利</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></div>
+      <div class="benefit">
+        <div class="price-line"><span class="num" data-edit>1980</span><span class="unit" data-edit>元</span><span class="unit" data-edit>/15天</span></div>
+        <div data-edit>两人成团各减去200元</div>
+        <div data-edit>两期同报再享受八折优惠</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 课程内容 -->
+  <section class="card">
+    <div class="card-tab"><span data-edit>课程内容</span></div>
+    <div class="flex-card" style="margin-top:8px">
+      <div class="big-stack" data-edit>课程<br>内容</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></div>
+      <div class="course-grid">
+        <div data-edit>巩固提升</div><div data-edit>自然拼读</div>
+        <div data-edit>过渡衔接</div><div data-edit>乘法口诀</div>
+        <div data-edit>阅读理解</div><div data-edit>看图写话</div>
+        <div data-edit>体育活动</div><div data-edit>暑假作业管理</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sign-band" data-edit>*报名时间 7月1日-7月10日</div>
+
+  <!-- 底部：二维码 + 电话 -->
+  <footer class="footer">
+    <img class="qr" data-replace="二维码" src="../../assets/poster/ph-qr.svg" alt="二维码">
+    <div class="info">
+      <div class="gift" data-edit>前10名报名赠送小礼品一份</div>
+      <div class="limit" data-edit>名额有限 先到先得</div>
+      <div class="phone"><span class="vip" data-edit>VIP</span><span class="num" data-edit>021-8888 8888</span></div>
+      <div class="addr" data-edit>地址：上海市浦东新区秀浦路888号</div>
+    </div>
+  </footer>
+</main>
+<script>window.POSTER_KIT = { fileName: '暑期托管班招生.png' };</script>
+<script src="../../assets/poster/poster-kit.js"></script>
+</body>
+</html>

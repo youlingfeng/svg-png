@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书法培训招生</title>
+<link rel="stylesheet" href="../../assets/poster/poster-kit.css">
+<style>
+.poster{background:#f7f6f0;background-image:radial-gradient(#e8e5d8 1.2px,transparent 1.2px);background-size:26px 26px;border-radius:26px;padding-bottom:0}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:22px 30px 0}
+.topbar .logo{width:172px}
+.topbar .co b{display:block;font-size:21px;color:#2a2a2a;letter-spacing:1px}
+.topbar .co span{display:block;font-size:10.5px;color:#8a8a8a;letter-spacing:.6px;margin-top:2px}
+.ad-flag{margin-left:auto;border:1.5px solid #b5b5b5;color:#9a9a9a;font-size:12px;border-radius:999px;padding:1px 13px;letter-spacing:1px}
+
+/* 主视觉：圆环 + 书法大字 */
+.art{position:relative;height:610px;margin-top:6px}
+.ring{position:absolute;left:50%;top:6px;width:462px;height:462px;margin-left:-231px;border:6px solid #1c1c1c;border-radius:50%}
+.blk{position:absolute;left:50%;top:36px;transform:translateX(-52%);writing-mode:vertical-rl;font-family:"STKaiti","KaiTi","楷体","Noto Serif SC","Songti SC",serif;font-size:208px;font-weight:900;line-height:1.02;letter-spacing:4px;color:#171717;text-shadow:4px 4px 0 rgba(0,0,0,.08)}
+.cloud-gold{position:absolute;z-index:2}
+.c1{left:34px;top:66px;width:96px}
+.c2{right:52px;top:512px;width:124px}
+.c-line{left:16px;top:244px;width:104px;z-index:1}
+.poem{position:absolute;right:20px;top:92px;writing-mode:vertical-rl;font-family:"STKaiti","KaiTi","楷体",serif;font-size:30px;font-weight:700;color:#1e1e1e;letter-spacing:4px;line-height:1.25}
+.desc{position:absolute;right:22px;top:364px;width:150px;font-size:12px;color:#555;line-height:1.72;font-weight:600;text-align:justify}
+.dot-red{position:absolute;left:118px;top:122px;width:16px;height:16px;border-radius:50%;background:#d03a2c;opacity:.85;z-index:3}
+
+/* 培训项目 */
+.sections{position:relative;z-index:3;text-align:center;margin-top:-16px}
+.gold-pill{display:inline-block;background:linear-gradient(180deg,#e8bf78,#d7a453);color:#fff;font-size:31px;font-weight:900;letter-spacing:4px;padding:5px 46px;border-radius:12px;box-shadow:0 4px 0 rgba(160,110,30,.25)}
+.sec-lines{margin-top:16px;font-size:22.5px;color:#2d2d2d;font-weight:700;line-height:1.9}
+.sec-obj{margin-top:12px;font-size:25px;font-weight:900;color:#1c1c1c;letter-spacing:1px}
+
+/* 价格 + 扫码 */
+.pricezone{position:relative;z-index:4;margin:20px 46px 0;padding-bottom:30px}
+.price{display:flex;align-items:baseline;gap:6px;color:#d92b1c}
+.price .cur{font-size:34px;font-weight:900}
+.price .num{font-size:76px;font-weight:900;font-family:Arial,Helvetica,sans-serif;line-height:1.05}
+.price .old{font-size:24px;color:#555;text-decoration:line-through;margin-left:8px;font-weight:800}
+.price-note{font-size:20px;color:#333;font-weight:700;margin-top:2px;letter-spacing:1px}
+.scanbtn{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#e8bf78,#d7a453);color:#fff;font-size:25px;font-weight:900;letter-spacing:2px;border-radius:999px;padding:5px 30px;box-shadow:0 4px 0 rgba(160,110,30,.25)}
+.qrbig{display:block;width:150px;height:150px;margin-top:12px;background:#fff;padding:5px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+
+/* 右下角水墨文房装饰 */
+.artwork{position:absolute;right:0;bottom:0;width:392px;z-index:2;pointer-events:none}
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 顶栏：Logo + 公司名 + 广告标识 -->
+  <div class="topbar">
+    <img class="logo" data-replace="Logo" src="../../assets/poster/ph-logo.svg" alt="logo">
+    <div class="co"><b data-edit>公司名称</b><span data-edit>YOUR SLOGAN HERE</span></div>
+    <span class="ad-flag" data-edit>广告</span>
+  </div>
+
+  <!-- 主视觉 -->
+  <div class="art">
+    <div class="ring"></div>
+    <div class="blk" data-edit>书法</div>
+    <span class="dot-red"></span>
+
+    <!-- 祥云（金色） -->
+    <svg class="cloud-gold c1" viewBox="0 0 120 70"><path d="M18 52c-10 0-16-7-13-15 2-7 10-10 17-7 1-13 13-22 27-19 9 2 16 9 17 18 4-4 10-5 16-3 9 3 14 12 11 20-1 3-3 6-6 6z" fill="#d9b06a" stroke="#b98a42" stroke-width="3" stroke-linejoin="round"/><path d="M30 46c8-2 16-2 24 2M52 34c6 0 12 2 17 6" stroke="#b98a42" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <svg class="cloud-gold c2" viewBox="0 0 120 70"><path d="M18 52c-10 0-16-7-13-15 2-7 10-10 17-7 1-13 13-22 27-19 9 2 16 9 17 18 4-4 10-5 16-3 9 3 14 12 11 20-1 3-3 6-6 6z" fill="#e3bd7c" stroke="#c2924c" stroke-width="3" stroke-linejoin="round"/><path d="M30 46c8-2 16-2 24 2M52 34c6 0 12 2 17 6" stroke="#c2924c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <!-- 祥云（线稿） -->
+    <svg class="cloud-gold c-line" viewBox="0 0 120 70" fill="none" stroke="#3a3a3a" stroke-width="2.6" stroke-linecap="round"><path d="M14 50c-8 0-12-6-9-12 2-5 8-7 13-5 1-10 11-17 22-15 8 2 13 8 14 15 4-3 9-4 13-2 7 2 11 9 8 15"/><path d="M28 44c7-2 14-2 21 1M47 33c5 0 10 2 14 5"/><path d="M82 56h26M88 46h16"/></svg>
+
+    <!-- 右侧题字与小段说明 -->
+    <div class="poem" data-edit>江山如画<br>一时多少豪杰</div>
+    <div class="desc" data-edit>书法里融入了儒家的坚毅、果敢和进取，也蕴涵了老庄的虚淡、散远和沉静，还包含了佛家的空灵、圆融与超脱，在运笔中省去尘世浮华以求空远真味。</div>
+
+    </div>
+
+  <!-- 培训项目 / 招收对象 -->
+  <section class="sections">
+    <div class="gold-pill" data-edit>培训项目</div>
+    <div class="sec-lines">
+      <div data-edit>1、基础训练：包括简笔画、结构、章法的练习；</div>
+      <div data-edit>2、临帖训练：对古代经典法帖的认识和临摹。</div>
+    </div>
+    <div style="margin-top:20px"><span class="gold-pill" data-edit>招收对象</span></div>
+    <div class="sec-obj" data-edit>五岁以上青少年学生、书法爱好者、成人书法教育</div>
+  </section>
+
+  <!-- 价格 + 扫码报名 -->
+  <section class="pricezone">
+    <div class="price">
+      <span class="cur">¥</span><span class="num" data-edit>399</span>
+      <span class="old" data-edit>原价: ¥1999</span>
+    </div>
+    <div class="price-note" data-edit>限时优惠，欲购从速</div>
+    <div class="scanbtn" data-edit>扫码报名 ▼</div>
+    <img class="qrbig" data-replace="二维码" src="../../assets/poster/ph-qr.svg" alt="二维码">
+  </section>
+
+  <!-- 右下角：折扇、毛笔、水墨与桃花 -->
+  <svg class="artwork" viewBox="0 0 392 300">
+    <defs>
+      <radialGradient id="ink" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#2a2a2a" stop-opacity=".55"/><stop offset=".7" stop-color="#555" stop-opacity=".2"/><stop offset="1" stop-color="#888" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- 水墨晕染 -->
+    <ellipse cx="250" cy="232" rx="150" ry="56" fill="url(#ink)"/>
+    <!-- 折扇 -->
+    <g transform="translate(158 178) rotate(-14)">
+      <path d="M0 0 L-92 -84 A126 126 0 0 1 96 -74 Z" fill="#fbfaf4" stroke="#6b6b6b" stroke-width="2.5"/>
+      <g stroke="#8a8a8a" stroke-width="2">
+        <path d="M0 0 L-70 -96"/><path d="M0 0 L-48 -110"/><path d="M0 0 L-24 -120"/><path d="M0 0 L2 -124"/><path d="M0 0 L28 -120"/><path d="M0 0 L52 -110"/><path d="M0 0 L74 -94"/>
+      </g>
+      <g fill="#333" font-family="'STKaiti','KaiTi',serif" font-size="17" font-weight="700">
+        <text x="-18" y="-92" transform="rotate(-30 -18 -92)">清风</text>
+        <text x="16" y="-96" transform="rotate(-12 16 -96)">明月</text>
+        <text x="-58" y="-66" transform="rotate(-50 -58 -66)">江山</text>
+      </g>
+    </g>
+    <!-- 毛笔 -->
+    <g transform="translate(300 110) rotate(32)">
+      <rect x="-9" y="-96" width="18" height="126" rx="7" fill="#c98d4f" stroke="#8a5a2b" stroke-width="2.5"/>
+      <rect x="-10" y="28" width="20" height="12" rx="3" fill="#5a3a1a"/>
+      <path d="M-11 40 C-13 66 -6 88 0 98 C6 88 13 66 11 40 Z" fill="#2c2c2c"/>
+    </g>
+    <!-- 桃花 -->
+    <g transform="translate(170 236)">
+      <circle cx="0" cy="0" r="13" fill="#ffc2d2"/><circle cx="16" cy="-10" r="12" fill="#ffb1c6"/><circle cx="-14" cy="-12" r="11" fill="#ffd0dc"/><circle cx="6" cy="14" r="10" fill="#ffb1c6"/>
+      <circle cx="2" cy="-2" r="5" fill="#ffe066"/>
+      <path d="M30 -4 q26 -10 48 -36" fill="none" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+</main>
+<script>window.POSTER_KIT = { fileName: '书法培训招生.png' };</script>
+<script src="../../assets/poster/poster-kit.js"></script>
+</body>
+</html>
