@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="锋格托管 Logo">
+  <defs>
+    <linearGradient id="fgTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa4ff"/>
+      <stop offset="1" stop-color="#1556c9"/>
+    </linearGradient>
+    <linearGradient id="fgStroke" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff3d6"/>
+    </linearGradient>
+    <clipPath id="fgClip"><rect x="0" y="0" width="260" height="260" rx="60"/></clipPath>
+  </defs>
+
+  <!-- 图形标：方格里的锋芒勾 -->
+  <g transform="translate(24,70)">
+    <rect x="0" y="0" width="260" height="260" rx="60" fill="url(#fgTile)"/>
+    <g clip-path="url(#fgClip)">
+      <!-- 格：细网格 -->
+      <path d="M86.7 0V260M173.3 0V260M0 86.7H260M0 173.3H260" stroke="#ffffff" stroke-opacity=".17" stroke-width="3"/>
+      <circle cx="222" cy="214" r="86" fill="#ffffff" opacity=".07"/>
+      <!-- 锋芒：一笔向上的勾 -->
+      <path d="M66 158 L120 212 C164 150 204 108 236 76" fill="none" stroke="url(#fgStroke)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M236 76 L262 46" stroke="#ffe2a6" stroke-width="10" stroke-linecap="round"/>
+      <!-- 锋芒星 -->
+      <path d="M214 44 L220 58 L234 64 L220 70 L214 84 L208 70 L194 64 L208 58 Z" fill="#ffc23d"/>
+    </g>
+  </g>
+
+  <!-- 文字标 -->
+  <text x="326" y="200" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="152" font-weight="900" letter-spacing="8" fill="#10254f">锋格托管</text>
+  <!-- 标语 -->
+  <circle cx="336" cy="262" r="9" fill="#ff9a2e"/>
+  <text x="362" y="276" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="42" font-weight="700" letter-spacing="8" fill="#2f86ef">用心托管 · 格外出彩</text>
+  <text x="332" y="330" font-family="'Arial','Helvetica',sans-serif" font-size="23" font-weight="700" letter-spacing="7.5" fill="#8fa3c2">FENGGE AFTER-SCHOOL CARE</text>
+</svg>
