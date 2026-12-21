@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="锋格托管 Logo">
+<defs>
+    <linearGradient id="fgBlueL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fc0ff"/><stop offset="1" stop-color="#4f8ff2"/>
+    </linearGradient>
+    <linearGradient id="fgBlueM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f9ef8"/><stop offset="1" stop-color="#3a76dd"/>
+    </linearGradient>
+    <linearGradient id="fgBlueD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f7be2"/><stop offset="1" stop-color="#2a58bd"/>
+    </linearGradient>
+    <linearGradient id="fgGoldL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe4a3"/><stop offset="1" stop-color="#eeb652"/>
+    </linearGradient>
+    <linearGradient id="fgGoldM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c76c"/><stop offset="1" stop-color="#d99f3f"/>
+    </linearGradient>
+    <linearGradient id="fgGoldD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d09a3c"/><stop offset="1" stop-color="#a9762a"/>
+    </linearGradient>
+    <linearGradient id="fgStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9ae"/><stop offset="1" stop-color="#f2b64e"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(10,22) scale(0.56)"><g transform="translate(-13,-33)">
+    <!-- F（蓝）：折纸感书法笔画 -->
+    <!-- 顶横：亮面 -->
+    <polygon points="40,172 470,172 448,218 168,218" fill="url(#fgBlueL)"/>
+    <!-- 顶横右端折面 -->
+    <polygon points="470,172 494,190 470,218 448,218" fill="url(#fgBlueD)"/>
+    <!-- 顶横两侧下垂折脚 -->
+    <polygon points="118,218 182,218 140,258 72,258" fill="url(#fgBlueD)"/>
+    <polygon points="392,218 456,218 496,258 430,258" fill="url(#fgBlueD)"/>
+    <!-- 撇：顶部亮面 -->
+    <polygon points="135,298 212,298 252,322 140,318" fill="url(#fgBlueL)"/>
+    <!-- 撇：刀锋主体（亮面 + 暗面） -->
+    <polygon points="140,318 204,320 72,576" fill="url(#fgBlueM)"/>
+    <polygon points="204,320 252,322 60,580" fill="url(#fgBlueD)"/>
+
+    <!-- G（金）：折纸感几何回环 -->
+    <polygon points="310,322 452,322 558,292 452,360 348,360 348,500 472,500 472,465 372,465 435,422 510,422 510,540 310,540" fill="url(#fgGoldL)"/>
+    <!-- 顶部横条底侧折面 -->
+    <polygon points="310,322 348,360 348,344 328,340" fill="url(#fgGoldD)" opacity=".85"/>
+    <!-- 尖锋下缘折面 -->
+    <polygon points="558,292 506,342 452,360" fill="url(#fgGoldD)" opacity=".9"/>
+    <!-- 钩部斜切折面 -->
+    <polygon points="435,422 372,465 398,465 448,430" fill="url(#fgGoldD)" opacity=".8"/>
+    <!-- 右下角内侧折面 -->
+    <polygon points="510,540 510,504 478,540" fill="url(#fgGoldD)" opacity=".75"/>
+    <!-- 左下角收锋尖尾 -->
+    <polygon points="310,540 394,540 212,594" fill="url(#fgGoldD)"/>
+
+    <!-- 金色四角星芒 -->
+    <g fill="url(#fgStar)">
+      <path d="M502 54 Q510 107 564 115 Q510 123 502 176 Q494 123 440 115 Q494 107 502 54 Z"/>
+      <path d="M584 256 Q588 278 608 282 Q588 286 584 308 Q580 286 560 282 Q580 278 584 256 Z"/>
+      <path d="M95 348 Q100 372 123 377 Q100 382 95 406 Q90 382 67 377 Q90 372 95 348 Z"/>
+      <path d="M186 500 Q190 522 211 526 Q190 530 186 552 Q182 530 161 526 Q182 522 186 500 Z"/>
+      <path d="M230 574 Q235 598 258 603 Q235 608 230 632 Q225 608 202 603 Q225 598 230 574 Z"/>
+    </g>
+    <g fill="#ffd27a">
+      <path d="M612 232 Q614 246 626 248 Q614 250 612 264 Q610 250 598 248 Q610 246 612 232 Z"/>
+      <path d="M196 628 Q198 638 206 640 Q198 642 196 652 Q194 642 186 640 Q194 638 196 628 Z"/>
+    </g>
+  </g>
+  </g>
+  <text x="372" y="205" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="152" font-weight="900" letter-spacing="8" fill="#10254f">锋格托管</text>
+  <circle cx="384" cy="266" r="9" fill="#f2a93b"/>
+  <text x="410" y="280" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="42" font-weight="700" letter-spacing="8" fill="#2f86ef">用心托管 · 格外出彩</text>
+  <text x="378" y="332" font-family="'Arial','Helvetica',sans-serif" font-size="23" font-weight="700" letter-spacing="7.5" fill="#8fa3c2">FENGGE AFTER-SCHOOL CARE</text>
+</svg>

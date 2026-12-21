@@ -72,6 +72,18 @@ svg-png/
 
 标语：**用心托管 · 格外出彩**（英文 `FENGGE AFTER-SCHOOL CARE`）。改文案或配色直接编辑 SVG 里的 `<text>` 与渐变 `stop-color`。
 
+### FG 折纸字母标系列（参考 `E:\WorkMaterials\icons\fg-logo1.jpg`）
+
+按参考图的深蓝底 + 蓝色 **F** + 金色 **G** 折纸字母标重新用矢量绘制：F 由带折面的顶横和刀锋般的撇组成，G 是带尖锋和收锋尾的几何回环，周围点缀金色四角星芒；配色为深空蓝 `#0b1a33` + 天蓝 `#8fc0ff → #4f8ff2` + 香槟金 `#ffe4a3 → #eeb652`。透明底 SVG 可任意缩放，PNG 为 2 倍透明底，可直接上传替换海报 Logo 位。
+
+| 文件 | 规格 | 适用场景 |
+| --- | --- | --- |
+| `fengge-fg-logo.svg / .png` | 1200×400（PNG 2400×800） | 横版主标（FG 图形 + 锋格托管 + 标语），浅色 / 白色背景，深蓝字 |
+| `fengge-fg-logo-white.svg / .png` | 1200×400（PNG 2400×800） | 横版反白版，深色、蓝色、照片等背景（图形带投影） |
+| `fengge-fg-mark.svg / .png` | 640×640（PNG 1280×1280） | 纯 FG 图形 + 星芒，透明底，可叠在深色页眉 / 图片上 |
+| `fengge-fg-mark-dark.svg / .png` | 640×640（PNG 1280×1280） | 深蓝圆角方形 App 图标，微信头像、开屏、角标首选 |
+| `fengge-fg-showcase.png` | 1320×712 | 各版本在浅色 / 深色 / 蓝色背景上的效果总览 |
+
 ## 招生海报怎么写新的一页
 
 1. 在 `resources/<slug>/index.html` 引入 `../../assets/poster/poster-kit.css` 与 `poster-kit.js`，页面主体用 `<main class="poster">…</main>`，宽 750px、高度自适应。
