@@ -123,12 +123,40 @@ footer.note{margin-top:22px;font-size:12.5px;color:#6f84a8;text-align:center;lin
 footer.note code{font-family:Consolas,Menlo,monospace;color:#9fc4f5;background:rgba(61,155,247,.1);border-radius:5px;padding:1px 6px}
 
 @media (max-width:720px){
-  .item{flex-direction:column}
-  .thumb{width:150px;flex-basis:auto}
-  .ops{flex-direction:row;flex-basis:auto}
-  .ops .btn{flex:1}
-  .list-head{flex-direction:column;align-items:flex-start}
-  .search{width:100%;max-width:none}
+  html,body{overflow-x:hidden}
+  body{padding:20px 14px calc(44px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  header.top{align-items:flex-start;gap:10px;margin-bottom:20px}
+  .brand{gap:12px;align-items:flex-start}
+  .logo{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .logo svg{width:23px;height:23px}
+  .brand h1{font-size:22px;letter-spacing:.5px}
+  .brand p{font-size:12.5px;line-height:1.55;margin-top:3px}
+  .pill{font-size:12px;padding:4px 11px}
+  .list-head{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:12px}
+  .section-title{font-size:16px;flex-wrap:wrap;gap:4px 10px}
+  .section-title small{font-size:11.5px;margin-left:0}
+  .search{width:100%;max-width:none;padding:9px 12px}
+  .search input{font-size:16px} /* 16px 避免 iOS 聚焦输入框时自动放大页面 */
+  .menu{gap:12px}
+  .item{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px 12px;padding:12px;align-items:start}
+  .item:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .thumb{width:100px;flex:none;aspect-ratio:750/960}
+  .info{padding:0;gap:6px;justify-content:flex-start}
+  .title-row{gap:6px}
+  .title-row h3{font-size:16.5px;letter-spacing:.2px}
+  .badge{font-size:10.5px;padding:1px 7px}
+  .desc{font-size:12.5px;line-height:1.55}
+  .tags{gap:5px}
+  .tag{font-size:11px;padding:2px 7px}
+  .ops{grid-column:1/-1;flex-direction:row;flex-basis:auto;gap:8px}
+  .ops .btn{flex:1;padding:11px 8px;font-size:14px}
+  .tips{padding:13px 14px;font-size:12.5px;line-height:1.85;margin-top:18px}
+  footer.note{font-size:12px;margin-top:16px}
+}
+@media (max-width:360px){
+  .item{grid-template-columns:86px minmax(0,1fr);gap:9px 10px}
+  .thumb{width:86px}
+  .title-row h3{font-size:15.5px}
 }
 </style>
 </head>

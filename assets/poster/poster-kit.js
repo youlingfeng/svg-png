@@ -30,6 +30,18 @@
 
   if (params.has('render')) rootEl.classList.add(RENDER_CLASS);
 
+  /* ---- 手机窄屏等比缩放：把 (视口宽 - 16) / 750 算成纯数字写入 --kit-scale ---- */
+  function fitViewport(){
+    var w = window.innerWidth || rootEl.clientWidth || 750;
+    var s = (w - 16) / 750;
+    if (s > 1) s = 1;
+    if (s < 0.2) s = 0.2;
+    rootEl.style.setProperty('--kit-scale', s.toFixed(5));
+  }
+  fitViewport();
+  window.addEventListener('resize', fitViewport);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitViewport, 120); });
+
   /* ---- 构建浮层 ---- */
   let dock, note, btnExport, btnEdit, btnReset, noteMode = '', busy = false;
   let pendingReplace = null;

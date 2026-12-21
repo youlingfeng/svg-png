@@ -33,6 +33,7 @@ body{
   background:radial-gradient(circle at 50% 0%,#1b3a66 0%,#0d1a2e 60%,#080f1c 100%);
   display:flex;justify-content:center;align-items:flex-start;
   padding:28px 12px 40px;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
 
 /* ===== 海报主体 ===== */
@@ -222,11 +223,19 @@ table.plan td.day{width:15%}
 }
 .goal-bars{flex:0 0 92px;width:92px;height:56px;margin-left:auto}
 
-/* ===== 手机窄屏等比缩放 ===== */
+/* ===== 手机窄屏等比缩放（缩放系数由页面脚本写入 --kit-scale，兼容 iOS Safari / 微信） ===== */
 @media (max-width:790px){
-  body{padding:12px 0 24px}
-  .poster{zoom:calc((100vw - 16px) / 750)}
-  @supports not (zoom:1){ .poster{transform:scale(calc((100vw - 16px) / 750));transform-origin:top center} }
+  html,body{overflow-x:hidden}
+  body{padding:10px 0 calc(84px + env(safe-area-inset-bottom,0px))}
+  .poster{zoom:var(--kit-scale,1)}
+  .export-dock{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .export-btn{font-size:13px;padding:9px 15px}
+  .export-note{max-width:min(280px,calc(100vw - 40px))}
+}
+@supports not (zoom:1){
+  @media (max-width:790px){
+    .poster{transform:scale(var(--kit-scale,1));transform-origin:top center}
+  }
 }
 
 /* ===== 浏览器内实时导出 PNG + 文字编辑（浮层按钮 + 状态提示） ===== */
@@ -494,6 +503,22 @@ html.export-mode .poster{zoom:1!important;transform:none!important;border-radius
 
 </main>
 
+<script>
+/* 手机窄屏等比缩放：把 (视口宽 - 16) / 750 算成纯数字写入 --kit-scale */
+(function fitViewport(){
+  const root = document.documentElement;
+  function fit(){
+    const w = window.innerWidth || root.clientWidth || 750;
+    let s = (w - 16) / 750;
+    if (s > 1) s = 1;
+    if (s < 0.2) s = 0.2;
+    root.style.setProperty('--kit-scale', s.toFixed(5));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+})();
+</script>
 <script>
 /* =========================================================
    7天学习安排数据 —— 后期维护主要改这里
