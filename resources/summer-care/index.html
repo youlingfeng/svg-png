@@ -7,10 +7,11 @@
 <link rel="stylesheet" href="../../assets/poster/poster-kit.css">
 <style>
 .poster{background:#f4f6f9;background-image:linear-gradient(#e8ebf0 1.5px,transparent 1.5px),linear-gradient(90deg,#e8ebf0 1.5px,transparent 1.5px);background-size:44px 44px;border-radius:26px;padding-bottom:0}
-.blob-orange{position:absolute;right:0;top:470px;width:330px;height:700px;background:#ff5a1f;clip-path:polygon(38% 0,100% 4%,100% 100%,0 100%,10% 62%);z-index:0}
-.blob-teal{position:absolute;left:0;top:1050px;width:300px;height:460px;background:#18b79c;clip-path:polygon(0 12%,55% 0,100% 34%,82% 100%,0 100%);opacity:.92;z-index:0}
+.blob-orange{position:absolute;right:0;top:548px;width:330px;height:700px;background:#ff5a1f;clip-path:polygon(38% 0,100% 4%,100% 100%,0 100%,10% 62%);z-index:0}
+.blob-teal{position:absolute;left:0;top:1128px;width:300px;height:460px;background:#18b79c;clip-path:polygon(0 12%,55% 0,100% 34%,82% 100%,0 100%);opacity:.92;z-index:0}
 .flower{position:absolute;z-index:2}
-.hero{position:relative;z-index:3;padding:34px 36px 0}
+.brand{position:absolute;left:30px;top:24px;width:212px;z-index:6}
+.hero{position:relative;z-index:3;padding:120px 36px 0}
 .title{transform:rotate(-5deg);transform-origin:left top;margin-left:8px}
 .title .l1{display:block;font-size:82px;font-weight:900;color:#202a38;letter-spacing:3px;line-height:1.05;text-shadow:5px 5px 0 rgba(255,255,255,.9)}
 .title .l1 .g{color:#12a37f}
@@ -18,7 +19,7 @@
 .pill-main{position:relative;z-index:4;display:inline-flex;align-items:center;gap:8px;background:#11a882;color:#fff;font-size:30px;font-weight:900;border-radius:999px;padding:8px 26px;margin-top:18px;box-shadow:0 5px 0 rgba(10,100,80,.25);letter-spacing:1px}
 .pill-main i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffe14d;color:#0f7d62;font-style:normal;font-size:20px;font-weight:900}
 .tagline{position:relative;z-index:4;margin-top:14px;font-size:21px;font-weight:900;color:#334155;letter-spacing:16px}
-.mascot{position:absolute;right:8px;top:58px;width:322px;z-index:3;filter:drop-shadow(0 12px 14px rgba(20,40,70,.18))}
+.mascot{position:absolute;right:8px;top:134px;width:322px;z-index:3;filter:drop-shadow(0 12px 14px rgba(20,40,70,.18))}
 
 /* 白色卡片 */
 .card{position:relative;z-index:4;background:#fff;border:3px solid #1f2d3d;border-radius:24px;margin:52px 44px 0;padding:26px 26px 22px;box-shadow:7px 7px 0 rgba(31,45,61,.14)}
@@ -65,11 +66,12 @@
   <!-- 背景色块与小花 -->
   <div class="blob-orange"></div>
   <div class="blob-teal"></div>
-  <svg class="flower" style="left:38px;top:20px;width:78px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#3da5f4"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+  <img class="brand" data-replace="Logo" src="../../assets/brands/fengge/fengge-fg-logo.svg" alt="锋格托管 Logo">
+  <svg class="flower" style="left:262px;top:18px;width:68px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#3da5f4"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
   <svg class="flower" style="left:362px;top:26px;width:52px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ff7a33"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
   <svg class="flower" style="left:36px;top:318px;width:56px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#6f63f5"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
   <svg class="flower" style="left:318px;top:322px;width:34px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ff5a6e"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
-  <svg class="flower" style="right:16px;top:1010px;width:92px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ffd02e"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
+  <svg class="flower" style="right:16px;top:1088px;width:92px" viewBox="0 0 100 100"><path d="M50 8c9 0 15 7 14 16 9-5 20 0 22 10 2 9-5 16-14 17-8 1-16-3-22-11-6 8-14 12-22 11-9-1-16-8-14-17 2-10 13-15 22-10C35 15 41 8 50 8z" fill="#ffd02e"/><circle cx="50" cy="43" r="10" fill="#fff"/></svg>
 
   <!-- 标题区 -->
   <header class="hero">

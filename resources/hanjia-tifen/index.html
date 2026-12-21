@@ -55,7 +55,8 @@ body{
 .bg-glow{left:-10%;top:-15%;width:75%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 65%)}
 .bg-glow2{right:-14%;top:22%;width:60%;height:40%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 65%)}
 
-/* ===== 头部：标签 + 主标题 + 吉祥物 ===== */
+/* ===== 头部：品牌 Logo + 标签 + 主标题 + 吉祥物 ===== */
+.brand-logo{display:block;width:192px;height:auto;margin:0 0 10px -2px;position:relative;z-index:3}
 .hero{position:relative;z-index:2;padding:22px 24px 0;min-height:200px}
 .tag{
   display:inline-block;
@@ -289,6 +290,7 @@ html.export-mode .poster{zoom:1!important;transform:none!important;border-radius
 
   <!-- ===== 头部：标签 + 主标题 + 吉祥物 ===== -->
   <header class="hero">
+    <img class="brand-logo" src="../../assets/brands/fengge/fengge-fg-logo-white.svg" alt="锋格托管">
     <div class="tag">英语 <i>|</i> 寒假提分计划</div>
 
     <svg class="title-svg" viewBox="0 0 720 172" role="img" aria-label="寒假提分导航图">

@@ -49,7 +49,7 @@ svg-png/
    ├─ poster/                     # 招生海报通用工具包
    │  ├─ poster-kit.css           # 海报页底 / 编辑态高亮 / 底部按钮条
    │  ├─ poster-kit.js            # 改字、换图、导出 PNG、?render=1 / ?export=1 / ?debug=1
-   │  ├─ ph-logo.svg              # Logo 占位图（透明底虚线框）
+   │  ├─ ph-logo.svg              # 旧 Logo 占位图（透明底虚线框，现海报已改用品牌 Logo，仅留作备用）
    │  └─ ph-qr.svg                # 二维码占位图
    ├─ characters/                 # 3D Q 版人物透明贴纸（6 张，各海报顶部人物）
    ├─ brands/fengge/              # 品牌 Logo：锋格托管（见下方「品牌 Logo」）
@@ -84,10 +84,27 @@ svg-png/
 | `fengge-fg-mark-dark.svg / .png` | 640×640（PNG 1280×1280） | 深蓝圆角方形 App 图标，微信头像、开屏、角标首选 |
 | `fengge-fg-showcase.png` | 1320×712 | 各版本在浅色 / 深色 / 蓝色背景上的效果总览 |
 
+### 海报已嵌入的 Logo 版本
+
+全部 8 张海报已直接引用 FG 折纸字母标系列（相对路径 `../../assets/brands/fengge/…`，SVG 矢量，导出 PNG 时自动内联）；7 张招生海报仍保留 `data-replace="Logo"`，点 Logo 即可上传自己的图片替换：
+
+| 海报 | 页眉底色 | 使用的版本 | 位置 |
+| --- | --- | --- | --- |
+| 暑期托管班（summer-care） | 浅灰格 | `fengge-fg-logo.svg`（深蓝字） | 左上角，标题上方 |
+| 寒假托管班（winter-care） | 蓝色渐变 | `fengge-fg-logo-white.svg`（反白） | 左上角，标签上方（原文字品牌行已移除） |
+| 辅导特训营寒假班（winter-camp） | 白色内容纸 | `fengge-fg-logo.svg`（深蓝字） | 内容纸右上角 |
+| 名师辅导班（famous-teacher） | 粉橙渐变浅底 | `fengge-fg-logo.svg`（深蓝字） | 左上角，人物贴纸已下移避让 |
+| 绘画班招生（art-class） | 天蓝底 | `fengge-fg-logo-white.svg`（反白） | 左上角，标题区整体下移 |
+| 开挂学英语（english-class） | 橙色顶条 | `fengge-fg-logo-white.svg`（反白） | 左上角 |
+| 书法培训招生（calligraphy） | 米白宣纸 | `fengge-fg-logo.svg`（深蓝字） | 顶栏左侧（原公司名称文字已移除） |
+| 寒假提分导航图（hanjia-tifen） | 蓝天渐变 | `fengge-fg-logo-white.svg`（反白） | 页眉左上角、期次标签上方（无 `data-replace`，改 Logo 需直接改 `src`） |
+
+选版规则：浅色 / 白底用深蓝字版 `fengge-fg-logo.svg`，深色 / 蓝 / 橙 / 彩底用反白版 `fengge-fg-logo-white.svg`（图形自带投影，避免金 G 被暖色底吞掉）。
+
 ## 招生海报怎么写新的一页
 
 1. 在 `resources/<slug>/index.html` 引入 `../../assets/poster/poster-kit.css` 与 `poster-kit.js`，页面主体用 `<main class="poster">…</main>`，宽 750px、高度自适应。
-2. 需要可改的文字加 `data-edit`；需要可替换的图片写成 `<img data-replace="Logo" src="../../assets/poster/ph-logo.svg">`（二维码同理用 `ph-qr.svg`）。
+2. 需要可改的文字加 `data-edit`；需要可替换的图片写成 `<img data-replace="Logo" src="../../assets/brands/fengge/fengge-fg-logo.svg">`（浅色底用深蓝版，深色 / 彩底换 `fengge-fg-logo-white.svg`；二维码同理用 `ph-qr.svg`）。
 3. 页面底部写 `<script>window.POSTER_KIT = { fileName: '导出文件名.png' };</script>`。
 4. 在根目录 `index.html` 的 `RESOURCES` 追加一条（`html` 指向页面，`export` 指向 `页面?export=1`，`png` 可留空，缩略图走 iframe 实时预览）。
 
